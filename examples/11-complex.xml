@@ -17,6 +17,11 @@
     <voice id="german" provider="example-tts" model="voice-engine-1" name="Dune" lang="de"/>
   </voices>
 
+  <!-- Pools are named draw sets for <separator> elements. "cycle" shuffles once
+       per seed and walks the list without repeats; "random" picks per position
+       with replacement; "first" always takes the first item. gain and gap are
+       defaults for every drawn item; trim and fades on an item apply after the
+       draw, so the pool file itself stays untouched. -->
   <sounds>
     <pool id="sting" order="cycle" gain="-10" gap="0.2s">
       <audio src="sounds/sting-a.wav" role="music"/>
@@ -32,6 +37,11 @@
     </pool>
   </sounds>
 
+  <!-- Rules are layered by language and applied in document order to the spoken
+       text only, never to titles or published metadata. "sub" replaces literal
+       words, "rule" replaces a regular expression, "say-as" changes how a match
+       is read (a year, not a number), and "protect" forbids every rule from
+       touching a term. -->
   <pronunciation lang="en">
     <protect term="Northbound"/>
     <sub match="Dr." say="Doctor"/>
@@ -45,10 +55,19 @@
     <say-as match="\b[0-9]{4}\b" interpret-as="year"/>
   </pronunciation>
 
+  <!-- Declares terms that must never reach the same synthesis unit, because a
+       speech engine can be primed by a neighbouring word and then mispronounce
+       both. Mode "split" lets a renderer cut at a sentence boundary; the
+       <isolate/> in "opening" below places that cut exactly where the author
+       wants it instead. -->
   <priming mode="split">
     <conflict a="Northbound" b="North Bound"/>
   </priming>
 
+  <!-- Mixing and encoding are separate stages: these values shape the single
+       mix, while <outputs> below only decides how that mix is encoded. crossfade
+       applies between adjacent voice items; duck is how far a bed drops while
+       someone speaks. -->
   <mix loudness="-16" true-peak="-1" sample-rate="48000" crossfade="0.5s" duck="-14"/>
 
   <timeline>
@@ -66,6 +85,9 @@
       <chapter title="The sleeper carriage"
                img="artwork/chapter-sleeper.png"
                url="https://example.org/northbound/sleeper"/>
+      <!-- The guest starts 1.4 s before the cohost finishes, so the interruption
+           is audible rather than merely implied. The anchor is relative to
+           content, so editing either line keeps the overlap intact. -->
       <par>
         <speech id="cohost-1" speaker="cohost">So the timetable says one train a week?</speech>
         <speech begin="cohost-1.end-1.4s" speaker="guest" style="amused">If that.</speech>
@@ -75,6 +97,8 @@
 
       <pause time="700ms"/>
 
+      <!-- A language switch: the German voice speaks, and the de layer of the
+           pronunciation rules applies for this subtree. -->
       <seq lang="de" style="serious" speed="0.95">
         <speech speaker="german">Der ICE nach Norden fährt nur im Sommer.</speech>
         <speech speaker="german">Im Jahr 1998 war das anders.</speech>
@@ -110,6 +134,8 @@
     </seq>
   </timeline>
 
+  <!-- One mix, three encodings. Chapters and artwork exist only in MP4; the WAV
+       is for further editing and the mono MP3 is a lightweight preview. -->
   <outputs>
     <output file="northbound-12.m4a" container="mp4" codec="aac" bitrate="128k"
             chapters="true" artwork="true"/>
