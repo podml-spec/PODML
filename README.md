@@ -34,7 +34,7 @@ where it can.
 ```
 spec/v1/index.md        normative specification
 schema/v1/podml.xsd     normative XML Schema
-examples/*.xml          ten complete, validating documents
+examples/*.xml          eleven complete, validating documents
 examples/README.md      what each example demonstrates
 tools/validate.sh       validate every example against the schema
 ```
@@ -72,6 +72,135 @@ A minimal episode:
   </outputs>
 </episode>
 ```
+
+A complex episode — four voices, three sound pools, two pronunciation layers,
+a priming conflict, nested parallel and sequential groups, deliberate overlap,
+external audio, inline markup, hidden chapters, and three outputs:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-11-14" lang="en"
+         priming="error" seed="4711">
+  <show name="Northbound" kind="podcast">
+    <artwork src="artwork/northbound.png"/>
+    <author>Northbound Studio</author>
+    <category>Society &amp; Culture</category>
+    <link>https://example.org/northbound</link>
+  </show>
+  <title>Episode 12: The Night Train</title>
+  <description>Three voices, one sleeper carriage, and a timetable that does not exist.</description>
+
+  <voices>
+    <voice id="host" provider="example-tts" model="voice-engine-1" name="Aster"/>
+    <voice id="cohost" provider="example-tts" model="voice-engine-1" name="Birch" style="warm"/>
+    <voice id="guest" provider="example-tts" model="voice-engine-1" name="Cedar" lang="en-GB"/>
+    <voice id="german" provider="example-tts" model="voice-engine-1" name="Dune" lang="de"/>
+  </voices>
+
+  <sounds>
+    <pool id="sting" order="cycle" gain="-10" gap="0.2s">
+      <audio src="sounds/sting-a.wav" role="music"/>
+      <audio src="sounds/sting-b.wav" role="music"/>
+      <audio src="sounds/sting-c.wav" role="music"/>
+    </pool>
+    <pool id="crowd" order="first" gain="-18">
+      <audio src="sounds/applause.wav" role="sfx" trim="0.5s-6s" fade-in="300ms" fade-out="1s"/>
+    </pool>
+    <pool id="riser" order="random" gain="-14">
+      <audio src="sounds/riser-a.wav" role="sfx"/>
+      <audio src="sounds/riser-b.wav" role="sfx"/>
+    </pool>
+  </sounds>
+
+  <pronunciation lang="en">
+    <protect term="Northbound"/>
+    <sub match="Dr." say="Doctor"/>
+    <sub match="St." say="Street"/>
+    <rule match="\b([A-Z])\.([A-Z])\." replace="$1$2"/>
+    <say-as match="\b(19|20)[0-9]{2}\b" interpret-as="year"/>
+    <say-as match="\b[0-9]+\b" interpret-as="number"/>
+  </pronunciation>
+  <pronunciation lang="de">
+    <sub match="ICE" say="I C E"/>
+    <say-as match="\b[0-9]{4}\b" interpret-as="year"/>
+  </pronunciation>
+
+  <priming mode="split">
+    <conflict a="Northbound" b="North Bound"/>
+  </priming>
+
+  <mix loudness="-16" true-peak="-1" sample-rate="48000" crossfade="0.5s" duck="-14"/>
+
+  <timeline>
+    <seq>
+      <par endsync="opening">
+        <bed src="music/night-bed.wav" gain="-20" duck="true" fade-in="2s"/>
+        <chapter title="Opening"/>
+        <speech id="opening" speaker="host">
+          This is Northbound.<isolate/> Later we meet a station called North Bound.
+        </speech>
+      </par>
+
+      <separator pool="sting"/>
+
+      <chapter title="The sleeper carriage"
+               img="artwork/chapter-sleeper.png"
+               url="https://example.org/northbound/sleeper"/>
+      <par>
+        <speech id="cohost-1" speaker="cohost">So the timetable says one train a week?</speech>
+        <speech begin="cohost-1.end-1.4s" speaker="guest" style="amused">If that.</speech>
+        <audio src="sfx/carriage-hum.wav" role="sfx" gain="-26"
+               begin="cohost-1.end-0.5s" fade-in="1s" fade-out="1.5s"/>
+      </par>
+
+      <pause time="700ms"/>
+
+      <seq lang="de" style="serious" speed="0.95">
+        <speech speaker="german">Der ICE nach Norden fährt nur im Sommer.</speech>
+        <speech speaker="german">Im Jahr 1998 war das anders.</speech>
+      </seq>
+
+      <speech id="host-2" speaker="host">
+        A short history:<break time="400ms"/>
+        <emphasis level="strong">one</emphasis> platform,
+        <prosody rate="0.85" pitch="-1">two departures</prosody>,
+        and a <emphasis level="reduced">very</emphasis> optimistic poster.
+      </speech>
+
+      <separator pool="riser"/>
+
+      <chapter title="The interview"/>
+      <speech speaker="guest" style="calm">
+        I first saw the carriage in 2019, on a siding near the border.
+      </speech>
+      <audio src="extern/field-recording.wav" role="voice"/>
+      <speech speaker="cohost" style="laughing">That recording is older than the timetable.</speech>
+
+      <separator pool="crowd"/>
+
+      <chapter title="Closing"/>
+      <par endsync="closing">
+        <bed src="music/outro.wav" gain="-22" duck="true" fade-out="4s"/>
+        <speech id="closing" speaker="host">Northbound returns next week.</speech>
+        <speech begin="closing.end-1.0s" speaker="cohost" style="warm">Good night.</speech>
+      </par>
+
+      <chapter title="Credits" hidden="true"/>
+      <speech speaker="host">This programme was generated and not reviewed by an editor.</speech>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="northbound-12.m4a" container="mp4" codec="aac" bitrate="128k"
+            chapters="true" artwork="true"/>
+    <output file="northbound-12.wav" container="wav" codec="pcm" sample-rate="48000"/>
+    <output file="northbound-12.mp3" container="mp3" codec="mp3" bitrate="96k" channels="1"/>
+  </outputs>
+</episode>
+```
+
+The same document is `examples/11-complex.xml` and is covered by
+`tools/validate.sh`.
 
 ## Design principles
 

@@ -11,7 +11,7 @@ the root `version` attribute track the major version.
 - Normative specification `spec/v1/index.md` covering document structure,
   timing, speech, pronunciation, priming, mixing, chapters, and outputs.
 - XSD 1.0 schema `schema/v1/podml.xsd`.
-- Ten validating example documents in `examples/`.
+- Eleven validating example documents in `examples/`.
 - `tools/validate.sh` to check all examples.
 - Semantic rules S1–S22 for everything the schema cannot express.
 

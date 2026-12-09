@@ -721,6 +721,7 @@ a conforming renderer MUST enforce them.
 | `08-separator-pools.xml` | Pool orders, gains, gaps, trims, fades. |
 | `09-panel-crosstalk.xml` | Three-way overlap, laughter, style overrides. |
 | `10-fiction-styles.xml` | Nested sequences overriding speed, pitch, style. |
+| `11-complex.xml` | Everything at once: four voices, three pools, two language layers, priming, overlap, external audio, inline markup, hidden chapter, three outputs. |
 
 Run `tools/validate.sh` to check them all.
 
