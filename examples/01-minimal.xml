@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-01-12" lang="en">
+  <show name="Minimal Cast"/>
+  <title>Minimal Cast, Episode 1</title>
+  <voices>
+    <voice id="host" provider="example-tts" model="voice-engine-1" name="Aster"/>
+  </voices>
+  <timeline>
+    <seq>
+      <speech speaker="host">Hello and welcome to Minimal Cast.</speech>
+      <pause time="800ms"/>
+      <speech speaker="host">This document is the smallest valid PODML episode.</speech>
+    </seq>
+  </timeline>
+  <outputs>
+    <output file="minimal.wav" container="wav" codec="pcm"/>
+  </outputs>
+</episode>

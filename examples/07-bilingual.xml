@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-07-14" lang="en">
+  <show name="Two Tongues" kind="podcast"/>
+  <title>Switching mid-sentence</title>
+
+  <voices>
+    <voice id="english" provider="example-tts" model="voice-engine-1" name="Aster" lang="en"/>
+    <voice id="german" provider="example-tts" model="voice-engine-1" name="Birch" lang="de"/>
+  </voices>
+
+  <pronunciation lang="en">
+    <sub match="PODML" say="Pod M L"/>
+  </pronunciation>
+  <pronunciation lang="de">
+    <sub match="PODML" say="Pod-em-el"/>
+    <say-as match="[0-9]{4}" interpret-as="year"/>
+  </pronunciation>
+
+  <timeline>
+    <seq>
+      <speech speaker="english">This is Two Tongues, and today we switch languages mid-sentence.</speech>
+      <seq lang="de">
+        <speech speaker="german">Heute geht es um ein Format namens PODML.</speech>
+        <speech speaker="german">Im Jahr 2026 bekam es eine zweite Version.</speech>
+      </seq>
+      <speech speaker="english">In 2026 the format gained a second version.</speech>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="two-tongues-2026-07-14.m4a" container="mp4" codec="aac" bitrate="128k"/>
+  </outputs>
+</episode>

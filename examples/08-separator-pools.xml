@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-08-30" lang="en">
+  <show name="Between the Lines" kind="podcast"/>
+  <title>Pools and separators</title>
+
+  <voices>
+    <voice id="host" provider="example-tts" model="voice-engine-1" name="Aster"/>
+  </voices>
+
+  <sounds>
+    <pool id="loop" order="cycle" gain="-10" gap="0.15s">
+      <audio src="sounds/loop-1.wav" role="music"/>
+      <audio src="sounds/loop-2.wav" role="music"/>
+      <audio src="sounds/loop-3.wav" role="music"/>
+    </pool>
+    <pool id="shuffle" order="random" gain="-12">
+      <audio src="sounds/shuffle-1.wav" role="sfx"/>
+      <audio src="sounds/shuffle-2.wav" role="sfx"/>
+    </pool>
+    <pool id="single" order="first" gain="-6" gap="0.3s">
+      <audio src="sounds/single.wav" role="music" trim="0.2s-1.8s" fade-in="100ms" fade-out="200ms"/>
+    </pool>
+  </sounds>
+
+  <timeline>
+    <seq>
+      <speech speaker="host">One.</speech>
+      <separator pool="loop"/>
+      <speech speaker="host">Two.</speech>
+      <separator pool="shuffle" gain="-14"/>
+      <speech speaker="host">Three.</speech>
+      <separator pool="single"/>
+      <speech speaker="host">Four.</speech>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="between-the-lines-2026-08-30.wav" container="wav" codec="pcm"/>
+  </outputs>
+</episode>

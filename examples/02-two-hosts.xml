@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-02-03" lang="en">
+  <show name="The Morning Ride" kind="podcast">
+    <artwork src="artwork/show.png"/>
+    <author>Studio Nine</author>
+    <category>Sports</category>
+    <link>https://example.org/morning-ride</link>
+  </show>
+  <title>Stage 12: the cobbles</title>
+  <description>Ana and Bo walk through the hardest stage of the tour.</description>
+
+  <voices>
+    <voice id="ana" provider="example-tts" model="voice-engine-1" name="Aster"/>
+    <voice id="bo" provider="example-tts" model="voice-engine-1" name="Birch" style="warm"/>
+  </voices>
+
+  <sounds>
+    <pool id="sting" order="cycle" gain="-10" gap="0.15s">
+      <audio src="sounds/stinger-1.wav" role="music"/>
+      <audio src="sounds/stinger-2.wav" role="music"/>
+    </pool>
+  </sounds>
+
+  <mix loudness="-16" true-peak="-1" sample-rate="48000"/>
+
+  <timeline>
+    <seq>
+      <par endsync="opening">
+        <bed src="sounds/intro.wav" gain="-12" duck="true"/>
+        <chapter title="Opening"/>
+        <speech id="opening" speaker="ana">Good morning, and welcome to The Morning Ride.</speech>
+      </par>
+
+      <separator pool="sting"/>
+
+      <chapter title="The stage"/>
+      <speech speaker="bo">Today the race hits the cobbles for the last time.</speech>
+      <separator pool="sting"/>
+      <speech speaker="ana">And that is where the general classification can still change.</speech>
+
+      <par endsync="closing">
+        <bed src="sounds/outro.wav" gain="-18" duck="true" fade-out="2s"/>
+        <chapter title="Goodbye"/>
+        <speech id="closing" speaker="bo">Thanks for riding along. See you tomorrow.</speech>
+      </par>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="morning-ride-2026-02-03.m4a" container="mp4" codec="aac" bitrate="128k"/>
+    <output file="morning-ride-2026-02-03.wav" container="wav" codec="pcm"/>
+  </outputs>
+</episode>

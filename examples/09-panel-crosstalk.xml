@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-09-15" lang="en">
+  <show name="Round Table" kind="podcast"/>
+  <title>Four voices, one topic</title>
+
+  <voices>
+    <voice id="mod" provider="example-tts" model="voice-engine-1" name="Aster"/>
+    <voice id="pia" provider="example-tts" model="voice-engine-1" name="Birch"/>
+    <voice id="tom" provider="example-tts" model="voice-engine-1" name="Cedar" style="dry"/>
+    <voice id="rue" provider="example-tts" model="voice-engine-1" name="Dune" style="excited"/>
+  </voices>
+
+  <sounds>
+    <pool id="sting" order="cycle" gain="-12">
+      <audio src="sounds/sting-1.wav" role="music"/>
+      <audio src="sounds/sting-2.wav" role="music"/>
+    </pool>
+  </sounds>
+
+  <timeline>
+    <seq>
+      <chapter title="Opening"/>
+      <speech id="mod-1" speaker="mod">Tonight: four opinions and no agreement.</speech>
+
+      <separator pool="sting"/>
+
+      <par>
+        <speech id="pia-1" speaker="pia">The plan is far too expensive.</speech>
+        <speech begin="pia-1.end-1.0s" speaker="tom" style="laughing">Expensive?</speech>
+        <speech begin="pia-1.end-0.6s" speaker="rue" style="excited">It is the cheapest option we have.</speech>
+      </par>
+
+      <speech speaker="mod">Let us take that one at a time.</speech>
+
+      <par>
+        <speech id="tom-1" speaker="tom">Fine. Start with the budget.</speech>
+        <speech begin="tom-1.end-0.5s" speaker="pia">Which budget?</speech>
+      </par>
+
+      <chapter title="Closing"/>
+      <speech speaker="mod">That is all for tonight. <emphasis level="reduced">Sadly.</emphasis></speech>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="round-table-2026-09-15.m4a" container="mp4" codec="aac" bitrate="128k"/>
+  </outputs>
+</episode>

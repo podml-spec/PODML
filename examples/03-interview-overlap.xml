@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-03-18" lang="en">
+  <show name="Deep Field" kind="podcast"/>
+  <title>Live from the workshop</title>
+  <description>An interview recorded among wood shavings, saws, and one very patient dog.</description>
+
+  <voices>
+    <voice id="host" provider="example-tts" model="voice-engine-1" name="Cedar"/>
+    <voice id="guest" provider="example-tts" model="voice-engine-1" name="Dune" style="calm"/>
+  </voices>
+
+  <sounds>
+    <pool id="sting" order="first">
+      <audio src="sounds/sting.wav" role="music"/>
+    </pool>
+  </sounds>
+
+  <timeline>
+    <seq>
+      <chapter title="Introduction"/>
+      <speech id="intro" speaker="host">My guest today has been building wooden bicycles for twenty years.</speech>
+      <separator pool="sting"/>
+
+      <chapter title="The first question"/>
+      <par>
+        <speech id="q1" speaker="host">So where does a frame actually begin?</speech>
+        <speech begin="q1.end-1.2s" speaker="guest" style="laughing">Ha, that is the question.</speech>
+      </par>
+
+      <par>
+        <speech id="a1" speaker="guest">It begins with the rider, not with the wood.</speech>
+        <audio src="extern/workshop-ambience.wav" role="sfx" gain="-20" begin="a1.begin"/>
+      </par>
+
+      <chapter title="Recording"/>
+      <speech speaker="host">And we have a recording from the workshop itself.</speech>
+      <audio src="extern/workshop-take.wav" role="voice"/>
+      <speech speaker="guest" style="calm">That was the sound of a frame being filed by hand.</speech>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="deep-field-2026-03-18.m4a" container="mp4" codec="aac" bitrate="96k" channels="1"/>
+    <output file="deep-field-2026-03-18.wav" container="wav" codec="pcm" channels="2"/>
+  </outputs>
+</episode>

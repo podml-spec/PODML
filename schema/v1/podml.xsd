@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:podml:1"
+           xmlns="urn:podml:1"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:annotation>
+    <xs:documentation>
+      PODML 1 — Podcast Markup Language.
+      Normative XML Schema (XSD 1.0) for PODML episode documents.
+      The prose specification is spec/v1/index.md; this schema covers
+      structure only. Rules that XSD 1.0 cannot express are listed there
+      as semantic rules S1 and above.
+    </xs:documentation>
+  </xs:annotation>
+
+  <!-- ======================================================================
+       Simple types
+       ====================================================================== -->
+
+  <xs:simpleType name="VersionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- A duration: non-negative number with an optional unit, seconds by default. -->
+  <xs:simpleType name="DurationType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]+(\.[0-9]+)?(ms|s)?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!--
+    A time reference: either a duration (offset from the parent start) or an
+    anchor to another element's beginning or end, optionally shifted by a
+    duration, e.g. "intro.end", "intro.end-1.2s", "intro.begin+250ms".
+    Element ids must not contain periods (see the prose specification).
+  -->
+  <xs:simpleType name="TimeRefType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]+(\.[0-9]+)?(ms|s)?|[A-Za-z_][A-Za-z0-9_-]*\.(begin|end)([+-][0-9]+(\.[0-9]+)?(ms|s)?)?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="GainType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="-96"/>
+      <xs:maxInclusive value="24"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RateType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0.25"/>
+      <xs:maxInclusive value="4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PitchType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="-12"/>
+      <xs:maxInclusive value="12"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LangType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DateType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="BitrateType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]+k"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- A trim range within a source file: start-end, both non-negative. -->
+  <xs:simpleType name="TrimType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]+(\.[0-9]+)?(ms|s)?-[0-9]+(\.[0-9]+)?(ms|s)?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SampleRateType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="8000"/>
+      <xs:maxInclusive value="384000"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ChannelsType">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RoleType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="voice"/>
+      <xs:enumeration value="music"/>
+      <xs:enumeration value="sfx"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PrimingModeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="error"/>
+      <xs:enumeration value="split"/>
+      <xs:enumeration value="off"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="OrderType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="cycle"/>
+      <xs:enumeration value="random"/>
+      <xs:enumeration value="first"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ContainerFormatType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="mp4"/>
+      <xs:enumeration value="wav"/>
+      <xs:enumeration value="flac"/>
+      <xs:enumeration value="mp3"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CodecType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="aac"/>
+      <xs:enumeration value="pcm"/>
+      <xs:enumeration value="flac"/>
+      <xs:enumeration value="mp3"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="InterpretAsType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="year"/>
+      <xs:enumeration value="number"/>
+      <xs:enumeration value="ordinal"/>
+      <xs:enumeration value="date"/>
+      <xs:enumeration value="time"/>
+      <xs:enumeration value="telephone"/>
+      <xs:enumeration value="characters"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EmphasisLevelType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="strong"/>
+      <xs:enumeration value="moderate"/>
+      <xs:enumeration value="reduced"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EndSyncType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="first|last|[A-Za-z_][A-Za-z0-9_-]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ======================================================================
+       Attribute groups
+       ====================================================================== -->
+
+  <xs:attributeGroup name="TimingAttrs">
+    <xs:attribute name="id" type="xs:ID"/>
+    <xs:attribute name="begin" type="TimeRefType"/>
+    <xs:attribute name="end" type="TimeRefType"/>
+  </xs:attributeGroup>
+
+  <xs:attributeGroup name="StyleAttrs">
+    <xs:attribute name="style" type="xs:string"/>
+    <xs:attribute name="speed" type="RateType"/>
+    <xs:attribute name="pitch" type="PitchType"/>
+    <xs:attribute name="lang" type="LangType"/>
+  </xs:attributeGroup>
+
+  <!-- ======================================================================
+       Inline speech markup
+       ====================================================================== -->
+
+  <xs:complexType name="BreakType">
+    <xs:attribute name="time" type="DurationType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="IsolateType"/>
+
+  <xs:complexType name="EmphasisType" mixed="true">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="break" type="BreakType"/>
+      <xs:element name="isolate" type="IsolateType"/>
+    </xs:choice>
+    <xs:attribute name="level" type="EmphasisLevelType" default="moderate"/>
+  </xs:complexType>
+
+  <xs:complexType name="ProsodyType" mixed="true">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="break" type="BreakType"/>
+      <xs:element name="emphasis" type="EmphasisType"/>
+      <xs:element name="isolate" type="IsolateType"/>
+    </xs:choice>
+    <xs:attribute name="rate" type="RateType"/>
+    <xs:attribute name="pitch" type="PitchType"/>
+    <xs:attribute name="volume" type="GainType"/>
+  </xs:complexType>
+
+  <xs:group name="PhraseContent">
+    <xs:choice>
+      <xs:element name="break" type="BreakType"/>
+      <xs:element name="emphasis" type="EmphasisType"/>
+      <xs:element name="prosody" type="ProsodyType"/>
+      <xs:element name="isolate" type="IsolateType"/>
+    </xs:choice>
+  </xs:group>
+
+  <!-- ======================================================================
+       Timeline items
+       ====================================================================== -->
+
+  <xs:complexType name="SpeechType" mixed="true">
+    <xs:group ref="PhraseContent" minOccurs="0" maxOccurs="unbounded"/>
+    <xs:attributeGroup ref="TimingAttrs"/>
+    <xs:attributeGroup ref="StyleAttrs"/>
+    <xs:attribute name="speaker" type="xs:IDREF" use="required"/>
+    <xs:attribute name="src" type="xs:string"/>
+    <xs:attribute name="priming" type="PrimingModeType"/>
+  </xs:complexType>
+
+  <xs:complexType name="AudioType">
+    <xs:attributeGroup ref="TimingAttrs"/>
+    <xs:attribute name="src" type="xs:string" use="required"/>
+    <xs:attribute name="role" type="RoleType" default="sfx"/>
+    <xs:attribute name="gain" type="GainType"/>
+    <xs:attribute name="trim" type="TrimType"/>
+    <xs:attribute name="fade-in" type="DurationType"/>
+    <xs:attribute name="fade-out" type="DurationType"/>
+  </xs:complexType>
+
+  <xs:complexType name="BedType">
+    <xs:attributeGroup ref="TimingAttrs"/>
+    <xs:attribute name="src" type="xs:string" use="required"/>
+    <xs:attribute name="gain" type="GainType"/>
+    <xs:attribute name="duck" type="xs:boolean" default="true"/>
+    <xs:attribute name="fade-in" type="DurationType"/>
+    <xs:attribute name="fade-out" type="DurationType"/>
+  </xs:complexType>
+
+  <xs:complexType name="PauseType">
+    <xs:attributeGroup ref="TimingAttrs"/>
+    <xs:attribute name="time" type="DurationType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="SeparatorType">
+    <xs:attributeGroup ref="TimingAttrs"/>
+    <xs:attribute name="pool" type="xs:IDREF" use="required"/>
+    <xs:attribute name="gain" type="GainType"/>
+  </xs:complexType>
+
+  <xs:complexType name="ChapterType">
+    <xs:attribute name="title" type="xs:string" use="required"/>
+    <xs:attribute name="img" type="xs:string"/>
+    <xs:attribute name="url" type="xs:anyURI"/>
+    <xs:attribute name="hidden" type="xs:boolean" default="false"/>
+  </xs:complexType>
+
+  <xs:group name="TimelineContent">
+    <xs:choice>
+      <xs:element name="seq"/>
+      <xs:element name="par"/>
+      <xs:element name="speech"/>
+      <xs:element name="audio"/>
+      <xs:element name="bed"/>
+      <xs:element name="pause"/>
+      <xs:element name="separator"/>
+      <xs:element name="chapter"/>
+    </xs:choice>
+  </xs:group>
+
+  <xs:complexType name="SequenceType">
+    <xs:group ref="TimelineContent" minOccurs="0" maxOccurs="unbounded"/>
+    <xs:attributeGroup ref="TimingAttrs"/>
+    <xs:attributeGroup ref="StyleAttrs"/>
+  </xs:complexType>
+
+  <xs:complexType name="ParallelType">
+    <xs:group ref="TimelineContent" minOccurs="0" maxOccurs="unbounded"/>
+    <xs:attributeGroup ref="TimingAttrs"/>
+    <xs:attributeGroup ref="StyleAttrs"/>
+    <xs:attribute name="endsync" type="EndSyncType"/>
+  </xs:complexType>
+
+  <!-- ======================================================================
+       Document sections
+       ====================================================================== -->
+
+  <xs:element name="episode">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="show"/>
+        <xs:element name="title" type="xs:string" minOccurs="0"/>
+        <xs:element name="description" type="xs:string" minOccurs="0"/>
+        <xs:element ref="voices"/>
+        <xs:element ref="sounds" minOccurs="0"/>
+        <xs:element ref="pronunciation" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element ref="priming" minOccurs="0"/>
+        <xs:element ref="mix" minOccurs="0"/>
+        <xs:element ref="timeline"/>
+        <xs:element ref="outputs"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="VersionType" use="required"/>
+      <xs:attribute name="date" type="DateType" use="required"/>
+      <xs:attribute name="lang" type="LangType" use="required"/>
+      <xs:attribute name="priming" type="PrimingModeType" default="error"/>
+      <xs:attribute name="seed" type="xs:integer"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="show">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="artwork" minOccurs="0">
+          <xs:complexType>
+            <xs:attribute name="src" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="author" type="xs:string" minOccurs="0"/>
+        <xs:element name="category" type="xs:string" minOccurs="0"/>
+        <xs:element name="link" type="xs:anyURI" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute name="name" type="xs:string" use="required"/>
+      <xs:attribute name="kind" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="voices">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="voice" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attributeGroup ref="StyleAttrs"/>
+            <xs:attribute name="id" type="xs:ID" use="required"/>
+            <xs:attribute name="provider" type="xs:string" use="required"/>
+            <xs:attribute name="model" type="xs:string" use="required"/>
+            <xs:attribute name="name" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="sounds">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="pool" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="audio" type="AudioType" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:ID" use="required"/>
+            <xs:attribute name="order" type="OrderType" default="cycle"/>
+            <xs:attribute name="gain" type="GainType"/>
+            <xs:attribute name="gap" type="DurationType"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="pronunciation">
+    <xs:complexType>
+      <xs:choice minOccurs="1" maxOccurs="unbounded">
+        <xs:element name="sub">
+          <xs:complexType>
+            <xs:attribute name="match" type="xs:string" use="required"/>
+            <xs:attribute name="say" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="rule">
+          <xs:complexType>
+            <xs:attribute name="match" type="xs:string" use="required"/>
+            <xs:attribute name="replace" type="xs:string" use="required"/>
+            <xs:attribute name="flags" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="say-as">
+          <xs:complexType>
+            <xs:attribute name="match" type="xs:string" use="required"/>
+            <xs:attribute name="interpret-as" type="InterpretAsType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="protect">
+          <xs:complexType>
+            <xs:attribute name="term" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+      <xs:attribute name="lang" type="LangType"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="priming">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="conflict" minOccurs="1" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="a" type="xs:string" use="required"/>
+            <xs:attribute name="b" type="xs:string" use="required"/>
+            <xs:attribute name="action" type="PrimingModeType"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="mode" type="PrimingModeType" default="error"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="mix">
+    <xs:complexType>
+      <xs:attribute name="loudness" type="xs:decimal" default="-16"/>
+      <xs:attribute name="true-peak" type="xs:decimal" default="-1"/>
+      <xs:attribute name="sample-rate" type="SampleRateType" default="48000"/>
+      <xs:attribute name="crossfade" type="DurationType" default="0.65s"/>
+      <xs:attribute name="duck" type="GainType" default="-12"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="timeline">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="seq"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="outputs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="output" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="file" type="xs:string" use="required"/>
+            <xs:attribute name="container" type="ContainerFormatType" use="required"/>
+            <xs:attribute name="codec" type="CodecType"/>
+            <xs:attribute name="bitrate" type="BitrateType"/>
+            <xs:attribute name="channels" type="ChannelsType" default="2"/>
+            <xs:attribute name="sample-rate" type="SampleRateType"/>
+            <xs:attribute name="chapters" type="xs:boolean" default="true"/>
+            <xs:attribute name="artwork" type="xs:boolean" default="true"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="seq" type="SequenceType"/>
+  <xs:element name="par" type="ParallelType"/>
+  <xs:element name="speech" type="SpeechType"/>
+  <xs:element name="audio" type="AudioType"/>
+  <xs:element name="bed" type="BedType"/>
+  <xs:element name="pause" type="PauseType"/>
+  <xs:element name="separator" type="SeparatorType"/>
+  <xs:element name="chapter" type="ChapterType"/>
+
+</xs:schema>

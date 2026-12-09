@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-10-27" lang="en">
+  <show name="Small Gods" kind="audio fiction">
+    <artwork src="artwork/small-gods.png"/>
+    <author>Nightjar Audio</author>
+    <category>Arts</category>
+  </show>
+  <title>Chapter 4: The Cartographer</title>
+
+  <voices>
+    <voice id="narrator" provider="example-tts" model="voice-engine-1" name="Ember" style="measured"/>
+    <voice id="child" provider="example-tts" model="voice-engine-1" name="Fern"/>
+    <voice id="elder" provider="example-tts" model="voice-engine-1" name="Granite" pitch="-2"/>
+  </voices>
+
+  <mix loudness="-18" true-peak="-2" sample-rate="48000" crossfade="0.5s"/>
+
+  <timeline>
+    <seq>
+      <chapter title="The map room"/>
+
+      <seq style="measured" speed="0.95">
+        <speech speaker="narrator">The map room had no windows.</speech>
+        <speech speaker="narrator">Only drawers, and inside the drawers, more maps.</speech>
+      </seq>
+
+      <seq style="playful" speed="1.1" pitch="1">
+        <speech speaker="child">Are these all real places?</speech>
+      </seq>
+
+      <seq style="grave" speed="0.9" pitch="-1.5">
+        <speech speaker="elder">Every one of them existed once.</speech>
+      </seq>
+
+      <chapter title="Lights out"/>
+      <par endsync="last">
+        <bed src="music/drone.wav" gain="-24" duck="true" fade-out="4s"/>
+        <speech speaker="narrator">And then the lights went out.</speech>
+      </par>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="small-gods-04.m4a" container="mp4" codec="aac" bitrate="160k"/>
+    <output file="small-gods-04.wav" container="wav" codec="pcm"/>
+    <output file="small-gods-04.mp3" container="mp3" codec="mp3" bitrate="128k"/>
+  </outputs>
+</episode>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-06-09" lang="en" priming="split">
+  <show name="Numbers and Names" kind="podcast"/>
+  <title>Dr. Alvarez and the 42 doors</title>
+
+  <voices>
+    <voice id="reader" provider="example-tts" model="voice-engine-1" name="Cedar"/>
+  </voices>
+
+  <pronunciation lang="en">
+    <protect term="Numbers and Names"/>
+    <sub match="Dr." say="Doctor"/>
+    <sub match="St." say="Street"/>
+    <sub match="U.S." say="U S"/>
+    <rule match="\b([A-Z])\.([A-Z])\." replace="$1$2"/>
+    <say-as match="\b(19|20)[0-9]{2}\b" interpret-as="year"/>
+    <say-as match="\b[0-9]+\b" interpret-as="number"/>
+  </pronunciation>
+
+  <priming mode="split">
+    <conflict a="Numbers and Names" b="News and Numbers"/>
+  </priming>
+
+  <timeline>
+    <seq>
+      <chapter title="Opening"/>
+      <speech speaker="reader">Welcome back to Numbers and Names.<isolate/>
+        Later in this episode we compare it with News and Numbers.</speech>
+      <speech speaker="reader">In 1998, Dr. Alvarez walked down Maple St. and counted 42 doors.</speech>
+      <speech speaker="reader">The archive calls it the U.S. survey.</speech>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="numbers-and-names-2026-06-09.m4a" container="mp4" codec="aac" bitrate="128k"/>
+  </outputs>
+</episode>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-04-02" lang="en">
+  <show name="The Lighthouse" kind="audio drama"/>
+  <title>Episode 3: Low Tide</title>
+
+  <voices>
+    <voice id="narrator" provider="example-tts" model="voice-engine-1" name="Ember" style="measured"/>
+    <voice id="mara" provider="example-tts" model="voice-engine-1" name="Fern"/>
+    <voice id="joss" provider="example-tts" model="voice-engine-1" name="Granite"/>
+  </voices>
+
+  <sounds>
+    <pool id="waves" order="cycle" gain="-8">
+      <audio src="sfx/wave-1.wav" role="sfx"/>
+      <audio src="sfx/wave-2.wav" role="sfx"/>
+    </pool>
+  </sounds>
+
+  <mix loudness="-18" true-peak="-2" crossfade="0.4s"/>
+
+  <timeline>
+    <seq>
+      <chapter title="Scene 1 — The shore"/>
+      <par>
+        <bed src="sfx/sea-bed.wav" gain="-20" duck="true"/>
+        <speech speaker="narrator">The tide came in early that night.</speech>
+      </par>
+
+      <separator pool="waves"/>
+
+      <par>
+        <speech id="mara-1" speaker="mara">Joss, is that you?</speech>
+        <speech id="joss-1" begin="mara-1.end-0.4s" speaker="joss">Mara. Stay where you are.</speech>
+        <audio src="sfx/door-slam.wav" role="sfx" gain="-6" begin="joss-1.end-0.2s"/>
+      </par>
+
+      <chapter title="Scene 2 — The lamp room"/>
+      <speech speaker="narrator">Inside, the lamp turned without a sound.</speech>
+      <pause time="1s"/>
+      <speech speaker="mara"><emphasis level="strong">Nobody</emphasis> had lit it.</speech>
+      <speech speaker="joss"><prosody rate="0.85">Then who did?</prosody></speech>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="lighthouse-03.m4a" container="mp4" codec="aac" bitrate="160k"/>
+  </outputs>
+</episode>

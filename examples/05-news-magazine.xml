@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-05-21" lang="en">
+  <show name="City Desk" kind="podcast">
+    <artwork src="artwork/city-desk.png"/>
+    <author>City Desk Radio</author>
+    <category>News</category>
+    <link>https://example.org/city-desk</link>
+  </show>
+  <title>Thursday briefing: budgets, bridges, and buses</title>
+  <description>The five stories the city council actually voted on this week.</description>
+
+  <voices>
+    <voice id="anchor" provider="example-tts" model="voice-engine-1" name="Aster"/>
+    <voice id="reporter" provider="example-tts" model="voice-engine-1" name="Birch"/>
+  </voices>
+
+  <sounds>
+    <pool id="bed" order="first" gain="-16">
+      <audio src="music/news-bed.wav" role="music" fade-in="0.5s" fade-out="0.5s"/>
+    </pool>
+  </sounds>
+
+  <timeline>
+    <seq>
+      <par endsync="open">
+        <bed src="music/open.wav" gain="-14" duck="true"/>
+        <chapter title="Opening"/>
+        <speech id="open" speaker="anchor">This is the Thursday briefing from City Desk.</speech>
+      </par>
+
+      <chapter title="The budget"/>
+      <speech speaker="reporter">The council passed the budget by a single vote.</speech>
+
+      <chapter title="The bridge"/>
+      <speech speaker="reporter">The bridge on Fourth Street reopens in October.</speech>
+
+      <chapter title="The buses"/>
+      <speech speaker="anchor">Three bus lines change their route on Monday.</speech>
+
+      <chapter title="The vote"/>
+      <speech speaker="reporter">One motion failed, and that is the one to watch.</speech>
+
+      <chapter title="Closing"/>
+      <par endsync="close">
+        <bed src="music/close.wav" gain="-18" duck="true" fade-out="3s"/>
+        <speech id="close" speaker="anchor">That is the briefing. Back tomorrow at six.</speech>
+      </par>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="city-desk-2026-05-21.m4a" container="mp4" codec="aac" bitrate="128k" chapters="true" artwork="true"/>
+    <output file="city-desk-2026-05-21.mp3" container="mp3" codec="mp3" bitrate="96k" channels="1"/>
+    <output file="city-desk-2026-05-21.flac" container="flac" codec="flac"/>
+  </outputs>
+</episode>
