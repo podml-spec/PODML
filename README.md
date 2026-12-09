@@ -94,7 +94,7 @@ external audio, inline markup, hidden chapters, and three outputs:
     <voice id="host" provider="example-tts" model="voice-engine-1" name="Aster"/>
     <voice id="cohost" provider="example-tts" model="voice-engine-1" name="Birch" style="warm"/>
     <voice id="guest" provider="example-tts" model="voice-engine-1" name="Cedar" lang="en-GB"/>
-    <voice id="german" provider="example-tts" model="voice-engine-1" name="Dune" lang="de"/>
+    <voice id="fritz_the_german" provider="example-tts" model="voice-engine-1" name="Dune" lang="de"/>
   </voices>
 
   <!-- Pools are named draw sets for <separator> elements. "cycle" shuffles once
@@ -180,8 +180,8 @@ external audio, inline markup, hidden chapters, and three outputs:
       <!-- A language switch: the German voice speaks, and the de layer of the
            pronunciation rules applies for this subtree. -->
       <seq lang="de" style="serious" speed="0.95">
-        <speech speaker="german">Der ICE nach Norden fährt nur im Sommer.</speech>
-        <speech speaker="german">Im Jahr 1998 war das anders.</speech>
+        <speech speaker="fritz_the_german">Der ICE nach Norden fährt nur im Sommer.</speech>
+        <speech speaker="fritz_the_german">Im Jahr 1998 war das anders.</speech>
       </seq>
 
       <speech id="host-2" speaker="host">
