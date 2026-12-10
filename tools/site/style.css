@@ -190,3 +190,17 @@ footer .authors ul {
     color: #ff6b6b;
   }
 }
+
+/* Long XML lines should stay inside the column instead of being cut off at
+   the right edge. Pandoc wraps each source line in an inline-block span for
+   line numbering; we do not number lines, so let them flow. */
+@media screen {
+  pre > code.sourceCode {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  pre > code.sourceCode > span {
+    display: inline;
+  }
+}
