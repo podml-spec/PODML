@@ -18,4 +18,13 @@ for file in "$root"/examples/*.xml; do
     fi
 done
 
+if command -v python3 >/dev/null 2>&1; then
+    if python3 "$root/tools/check-readme.py"; then
+        printf 'ok    README complex example matches examples/11-complex.xml\n'
+    else
+        printf 'FAIL  README complex example is out of sync\n'
+        status=1
+    fi
+fi
+
 exit "$status"

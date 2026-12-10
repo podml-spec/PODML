@@ -1,0 +1,31 @@
+name: Validate PODML
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ensure xmllint
+        run: |
+          if command -v xmllint >/dev/null 2>&1; then
+            xmllint --version 2>&1 | head -1
+            exit 0
+          fi
+          if ! command -v apt-get >/dev/null 2>&1; then
+            echo "xmllint missing and no apt-get available" >&2
+            exit 1
+          fi
+          if command -v sudo >/dev/null 2>&1; then SUDO=sudo; else SUDO=; fi
+          $SUDO apt-get update
+          $SUDO apt-get install -y libxml2-utils
+
+      - name: Validate schema, examples, and README copy
+        run: ./tools/validate.sh

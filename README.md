@@ -47,6 +47,9 @@ Validate the examples:
 ./tools/validate.sh
 ```
 
+The same script runs in CI for GitHub (`.github/workflows/validate.yml`) and
+Forgejo (`.forgejo/workflows/validate.yml`).
+
 Validate a single document:
 
 ```sh
