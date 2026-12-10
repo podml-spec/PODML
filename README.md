@@ -295,3 +295,4 @@ valid forever.
 
 - Specification and examples: CC BY 4.0 (`LICENSE-spec`).
 - Schema and tools: MIT (`LICENSE`).
+- Authors: `AUTHORS`.
