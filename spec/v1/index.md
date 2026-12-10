@@ -104,6 +104,7 @@ episode
 ├── show                 identity: name, kind, artwork, author, category, link
 ├── title?               episode title
 ├── description?         episode description
+├── shownotes?           show notes, content left to the publisher
 ├── voices               one or more voice definitions
 ├── sounds?              named pools of audio assets
 ├── pronunciation*       zero or more rule layers, optionally per language
@@ -198,6 +199,7 @@ XML Schema defaults are only seen by schema-aware parsers:
 | `limiter/@ceiling` | `-1` |
 | `limiter/@attack` | `5ms` |
 | `limiter/@release` | `50ms` |
+| `shownotes/@type` | `text` |
 
 ### 4.8 Seeding
 
@@ -235,11 +237,21 @@ Children, in order: `<artwork src>`, `<author>`, `<category>`, `<link>`.
 `<artwork>` names the cover image. It SHOULD be square, at least 1400 × 1400
 pixels, and at most 512 KB after encoding. `artwork` on an output embeds it.
 
-### 5.3 `<title>` and `<description>`
+Artwork, like every sound, MAY carry `credit` (the attribution to publish),
+`copyright` (the rights statement), and `source` (where it came from). These
+are metadata: a renderer embeds the image but never speaks the credit.
+
+### 5.3 `<title>`, `<description>`, and `<shownotes>`
 
 Plain text, no markup. They are episode metadata: they are published and
 written into output metadata, but they are never spoken. Speech belongs in the
 timeline.
+
+`<shownotes>` is the long-form note that goes with the episode in a feed or on
+a website. Its content is deliberately unspecified: the `type` attribute says
+how to read it (`text`, `html`, or `markdown`, default `text`) and the element
+text is passed through to the publisher. A renderer MUST NOT parse, rewrite, or
+speak it.
 
 ### 5.4 `<voices>` and `<voice>`
 
@@ -365,6 +377,9 @@ A pre-recorded asset placed on the timeline, or an item in a pool.
 | `gain` | no | Level in dB relative to the file. |
 | `trim` | no | `start-end` range to use from the file. |
 | `fade-in`, `fade-out` | no | Fade durations. |
+| `credit` | no | Attribution text for the asset. |
+| `copyright` | no | Rights statement for the asset. |
+| `source` | no | URL or other provenance. |
 | `id`, `begin`, `end` | no | Timing. |
 
 `role` decides processing: `voice` items receive voice treatment and
@@ -381,6 +396,9 @@ Music or ambience that lies *under* the other items of its enclosing `<par>`.
 | `gain` | no | Level in dB. |
 | `duck` | no | Duck under voice. Default `true`. |
 | `fade-in`, `fade-out` | no | Fade durations. |
+| `credit` | no | Attribution text for the asset. |
+| `copyright` | no | Rights statement for the asset. |
+| `source` | no | URL or other provenance. |
 | `id`, `begin`, `end` | no | Timing. An explicit `end` extends the enclosing `<par>`. |
 
 A `<bed>` MUST be a child of a `<par>` (S13). Without an explicit `end` it
@@ -407,6 +425,9 @@ A chapter mark at the position where it appears.
 | --- | --- | --- |
 | `title` | yes | Chapter name. |
 | `img` | no | Chapter image, relative path. |
+| `img-credit` | no | Attribution for the chapter image. |
+| `img-copyright` | no | Rights statement for the chapter image. |
+| `img-source` | no | Provenance of the chapter image. |
 | `url` | no | Link associated with the chapter. |
 | `hidden` | no | Default `false`. |
 
@@ -712,6 +733,8 @@ instant are allowed and keep document order.
 
 `img` is a local path like every other asset (S1), and it is published as an
 absolute URL by the publication step, which is outside this specification.
+`img-credit`, `img-copyright`, and `img-source` are metadata for that step and
+never affect the rendered audio.
 A renderer MUST NOT invent a URL. If `img` cannot be resolved to a URL at
 publication time, the chapter keeps its title and loses its image.
 

@@ -2,13 +2,19 @@
 <episode xmlns="urn:podml:1" version="1" date="2026-11-14" lang="en"
          priming="error" seed="4711">
   <show name="Northbound" kind="podcast">
-    <artwork src="artwork/northbound.png"/>
+    <artwork src="artwork/northbound.png"
+             credit="Artwork by Northbound Studio"
+             copyright="© Northbound Studio"
+             source="https://example.org/northbound/artwork"/>
     <author>Northbound Studio</author>
     <category>Society &amp; Culture</category>
     <link>https://example.org/northbound</link>
   </show>
   <title>Episode 12: The Night Train</title>
   <description>Three voices, one sleeper carriage, and a timetable that does not exist.</description>
+  <shownotes type="markdown">The night train that never ran, a station called North Bound, and a
+timetable that exists only on a poster. Credits and links belong here; the
+document leaves their content to the publisher.</shownotes>
 
   <voices>
     <voice id="host" provider="example-tts" model="voice-engine-1" name="Aster"/>
@@ -93,6 +99,8 @@
 
       <chapter title="The sleeper carriage"
                img="artwork/chapter-sleeper.png"
+               img-credit="Photo: Northbound Studio"
+               img-copyright="© Northbound Studio"
                url="https://example.org/northbound/sleeper"/>
       <!-- The guest starts 1.4 s before the cohost finishes, so the interruption
            is audible rather than merely implied. The anchor is relative to
@@ -151,7 +159,10 @@
       <ad>
         <par endsync="last">
           <bed src="music/brawndo-jingle.wav" gain="-16" duck="true"
-               fade-in="300ms" fade-out="1.5s"/>
+               fade-in="300ms" fade-out="1.5s"
+               credit="Brawndo jingle, used with permission"
+               copyright="© Brawndo"
+               source="https://example.org/brawndo/jingle"/>
           <seq>
             <speech id="brawndo-1" speaker="host" style="excited">
               This episode is brought to you by Brawndo, the Thirst Mutilator.

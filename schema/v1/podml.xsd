@@ -187,6 +187,14 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="ShownotesType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="text"/>
+      <xs:enumeration value="html"/>
+      <xs:enumeration value="markdown"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:simpleType name="EmphasisLevelType">
     <xs:restriction base="xs:string">
       <xs:enumeration value="strong"/>
@@ -272,6 +280,9 @@
   <xs:complexType name="AudioType">
     <xs:attributeGroup ref="TimingAttrs"/>
     <xs:attribute name="src" type="xs:string" use="required"/>
+    <xs:attribute name="credit" type="xs:string"/>
+    <xs:attribute name="copyright" type="xs:string"/>
+    <xs:attribute name="source" type="xs:anyURI"/>
     <xs:attribute name="role" type="RoleType" default="sfx"/>
     <xs:attribute name="gain" type="GainType"/>
     <xs:attribute name="trim" type="TrimType"/>
@@ -282,6 +293,9 @@
   <xs:complexType name="BedType">
     <xs:attributeGroup ref="TimingAttrs"/>
     <xs:attribute name="src" type="xs:string" use="required"/>
+    <xs:attribute name="credit" type="xs:string"/>
+    <xs:attribute name="copyright" type="xs:string"/>
+    <xs:attribute name="source" type="xs:anyURI"/>
     <xs:attribute name="gain" type="GainType"/>
     <xs:attribute name="duck" type="xs:boolean" default="true"/>
     <xs:attribute name="fade-in" type="DurationType"/>
@@ -302,6 +316,9 @@
   <xs:complexType name="ChapterType">
     <xs:attribute name="title" type="xs:string" use="required"/>
     <xs:attribute name="img" type="xs:string"/>
+    <xs:attribute name="img-credit" type="xs:string"/>
+    <xs:attribute name="img-copyright" type="xs:string"/>
+    <xs:attribute name="img-source" type="xs:anyURI"/>
     <xs:attribute name="url" type="xs:anyURI"/>
     <xs:attribute name="hidden" type="xs:boolean" default="false"/>
   </xs:complexType>
@@ -361,6 +378,7 @@
         <xs:element ref="show"/>
         <xs:element name="title" type="xs:string" minOccurs="0"/>
         <xs:element name="description" type="xs:string" minOccurs="0"/>
+        <xs:element ref="shownotes" minOccurs="0"/>
         <xs:element ref="voices"/>
         <xs:element ref="sounds" minOccurs="0"/>
         <xs:element ref="pronunciation" minOccurs="0" maxOccurs="unbounded"/>
@@ -384,6 +402,9 @@
         <xs:element name="artwork" minOccurs="0">
           <xs:complexType>
             <xs:attribute name="src" type="xs:string" use="required"/>
+            <xs:attribute name="credit" type="xs:string"/>
+            <xs:attribute name="copyright" type="xs:string"/>
+            <xs:attribute name="source" type="xs:anyURI"/>
           </xs:complexType>
         </xs:element>
         <xs:element name="author" type="xs:string" minOccurs="0"/>
@@ -392,6 +413,16 @@
       </xs:sequence>
       <xs:attribute name="name" type="xs:string" use="required"/>
       <xs:attribute name="kind" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="shownotes">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:string">
+          <xs:attribute name="type" type="ShownotesType" default="text"/>
+        </xs:extension>
+      </xs:simpleContent>
     </xs:complexType>
   </xs:element>
 
