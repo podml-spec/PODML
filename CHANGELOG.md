@@ -21,7 +21,9 @@ the root `version` attribute track the major version.
   fill; filled carries the advertisement itself as speech, audio, or both.
 - `video` and `image` on an `<output>`: a still image over the whole programme
   behind the unchanged mix, for feeds that take no bare audio. Rules S27–S28.
-- Thirteen validating example documents in `examples/`.
+- `loop` on `<bed>`: a short ambience or music file repeats until the bed's
+  resolved end and is cut there, the seam crossfaded by 20 ms. Rule S29.
+- Fourteen validating example documents in `examples/`.
 - `tools/validate.sh` to check all examples.
 - Static site build (`tools/build-site.sh`) and a GitHub Pages workflow for
   <https://podml.org>.

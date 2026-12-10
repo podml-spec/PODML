@@ -305,6 +305,7 @@
     <xs:attribute name="source" type="xs:anyURI"/>
     <xs:attribute name="gain" type="GainType"/>
     <xs:attribute name="duck" type="xs:boolean" default="true"/>
+    <xs:attribute name="loop" type="xs:boolean" default="false"/>
     <xs:attribute name="fade-in" type="DurationType"/>
     <xs:attribute name="fade-out" type="DurationType"/>
   </xs:complexType>

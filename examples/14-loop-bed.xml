@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-12-09" lang="en">
+  <show name="Quiet Rooms" kind="podcast">
+    <artwork src="artwork/quiet-rooms.png"/>
+    <author>Quiet Rooms</author>
+    <category>Society &amp; Culture</category>
+    <link>https://example.org/quiet-rooms</link>
+  </show>
+  <title>Hallway, three in the morning</title>
+  <description>Eleven minutes about a corridor that only makes sense at night.</description>
+
+  <voices>
+    <voice id="host" provider="example-tts" model="voice-engine-1" name="Aster"/>
+  </voices>
+
+  <mix loudness="-16" true-peak="-1" sample-rate="48000"/>
+
+  <timeline>
+    <seq>
+      <par endsync="last">
+        <!-- Six seconds of a hallway at night, looped for the whole piece: the
+             file is far shorter than the passage and would otherwise fall
+             silent after a few words. The explicit end keeps the bed running
+             for four seconds after the last line, so the piece trails out
+             instead of stopping on a word. -->
+        <bed src="sounds/hallway-night.wav" gain="-27" duck="true" loop="true"
+             fade-in="4s" fade-out="4s" end="ending.end+4s"/>
+
+        <seq>
+        <chapter title="Arrival"/>
+        <speech speaker="host">The hallway starts where the carpet ends, and it is three in
+          the morning on a Tuesday that could be any Tuesday.</speech>
+        <pause time="1.2s"/>
+        <speech speaker="host">There is a lamp at the far end with a bulb that hums at a
+          frequency you feel in your teeth before you hear it.</speech>
+        <pause time="1.5s"/>
+
+        <chapter title="The door on the left"/>
+        <speech speaker="host">The door on the left is the one nobody uses. The prints on the
+          handle are older than the flat behind it, and the light under the door is never
+          quite off.</speech>
+        <pause time="2s"/>
+        <speech id="ending" speaker="host">Someone laughs once, briefly, and then remembers to
+          stop.</speech>
+        <pause time="3s"/>
+        </seq>
+      </par>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="quiet-rooms-hallway.m4a" container="mp4" codec="aac" bitrate="128k"/>
+  </outputs>
+</episode>

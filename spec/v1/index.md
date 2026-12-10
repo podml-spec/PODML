@@ -181,6 +181,7 @@ XML Schema defaults are only seen by schema-aware parsers:
 | `episode/@priming` | `error` |
 | `audio/@role` | `sfx` |
 | `bed/@duck` | `true` |
+| `bed/@loop` | `false` |
 | `chapter/@hidden` | `false` |
 | `mix/@loudness` | `-16` |
 | `mix/@true-peak` | `-1` |
@@ -392,6 +393,7 @@ A pre-recorded asset placed on the timeline, or an item in a pool.
 `role` decides processing: `voice` items receive voice treatment and
 crossfade with adjacent voice items; `music` and `sfx` do not. A recorded
 interview or a pre-produced moderation is `voice`; a jingle is `music`.
+`loop` exists on `<bed>` only (§5.13).
 
 ### 5.13 `<bed>`
 
@@ -402,6 +404,7 @@ Music or ambience that lies *under* the other items of its enclosing `<par>`.
 | `src` | yes | Path to the audio file. |
 | `gain` | no | Level in dB. |
 | `duck` | no | Duck under voice. Default `true`. |
+| `loop` | no | Repeat the file until the bed's resolved end. Default `false`. |
 | `fade-in`, `fade-out` | no | Fade durations. |
 | `credit` | no | Attribution text for the asset. |
 | `copyright` | no | Rights statement for the asset. |
@@ -693,6 +696,19 @@ A bed that should trail after the last voice needs an explicit `end`: the
 par would otherwise end with the speech. Silence for the tail is not needed;
 the bed itself keeps the group open (§6.5).
 
+A bed with `loop="true"` repeats its file until its resolved end and is cut
+there, mid-file if the end falls inside a repeat; the last repeat stops early
+rather than running to its own end. Because a bed's end never depends on the
+bed itself, the target length is always known before the bed is placed.
+
+The repeat is gapless in the sense that no silence and no silence-detection
+step is involved: the loop point is crossfaded by 20 ms and the total bed
+length is unchanged by that crossfade. The crossfade belongs to the seam, not
+to the bed's edges: `fade-in` and `fade-out` still apply at the bed's own
+edges, and the seam is not a duck transition. The asset of a looped bed MUST
+have a duration greater than zero (S29); an asset shorter than 40 ms loops
+without the crossfade.
+
 ### 8.5 Pools and separators
 
 A `<separator>` draws exactly one item from its pool:
@@ -854,6 +870,7 @@ a conforming renderer MUST enforce them.
 | S26 | A `<bed>` explicit `end` does not resolve before its start. |
 | S27 | `video` appears only on an `mp4` output. |
 | S28 | A video output resolves an image: its own `image` or the show artwork. |
+| S29 | The asset of a bed with `loop="true"` has a duration greater than zero. |
 
 ## 12. Examples
 
@@ -872,6 +889,7 @@ a conforming renderer MUST enforce them.
 | `11-complex.xml` | Everything at once: four voices, three pools, two language layers, priming, overlap, external audio, inline markup, a mastering chain, a trailing outro bed, hidden chapter, three outputs. |
 | `12-ads.xml` | Empty advertising blocks (publisher-placed pre-, mid-, and post-rolls) and a filled block with a host-read line and a produced spot. |
 | `13-video.xml` | A vertical video output for a feed player, with a still image and the same mix as plain audio. |
+| `14-loop-bed.xml` | A short ambience looped under a long monologue: `loop`, an explicit `end` tail, crossfaded seam. |
 
 Run `tools/validate.sh` to check them all.
 

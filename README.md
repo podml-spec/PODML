@@ -297,6 +297,10 @@ Advertising lives on the timeline: `<ad/>` marks a spot the publisher may
 fill, while `<ad>…</ad>` carries your own spot — a spoken line, a produced
 audio file, or both. See `examples/12-ads.xml`.
 
+A bed can be shorter than the passage it lies under: `<bed loop="true">`
+repeats it until the bed's resolved end, with a 20 ms crossfade at the seam.
+See `examples/14-loop-bed.xml`.
+
 ## Design principles
 
 1. **Declarative.** Everything is data. A document cannot execute anything.
