@@ -79,8 +79,8 @@ A minimal episode:
 A complex episode — four voices, three sound pools, two pronunciation layers,
 a priming conflict, nested parallel and sequential groups, deliberate overlap,
 external audio, inline synthesis that splits one speech into several units, a
-Brawndo spot with its own music bed, a mastering chain, hidden chapters, and
-three outputs:
+Brawndo spot with its own music bed, a mastering chain, a trailing outro bed,
+hidden chapters, and three outputs:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -253,7 +253,9 @@ three outputs:
 
       <chapter title="Closing"/>
       <par endsync="closing">
-        <bed src="music/outro.wav" gain="-22" duck="true" fade-out="4s"/>
+        <!-- The explicit end keeps the par alive for four seconds of music
+             after the voices; without it the par would end with the last word. -->
+        <bed src="music/outro.wav" gain="-22" duck="true" fade-out="4s" end="9s"/>
         <speech id="closing" speaker="host">Northbound returns next week.</speech>
         <speech begin="closing.end-1.0s" speaker="cohost" style="warm">Good night.</speech>
       </par>

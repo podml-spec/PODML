@@ -381,10 +381,12 @@ Music or ambience that lies *under* the other items of its enclosing `<par>`.
 | `gain` | no | Level in dB. |
 | `duck` | no | Duck under voice. Default `true`. |
 | `fade-in`, `fade-out` | no | Fade durations. |
-| `id`, `begin`, `end` | no | Timing. |
+| `id`, `begin`, `end` | no | Timing. An explicit `end` extends the enclosing `<par>`. |
 
-A `<bed>` MUST be a child of a `<par>` (S13); its end follows the par's
-`endsync`. It MUST NOT be a child of `<sounds>`.
+A `<bed>` MUST be a child of a `<par>` (S13). Without an explicit `end` it
+follows the par's `endsync`; with one, the par lasts at least until that
+end, which is how an outro tail is written. It MUST NOT be a child of
+`<sounds>`.
 
 ### 5.14 `<pause>`
 
@@ -516,6 +518,11 @@ A conforming renderer MUST accept forward references.
 `endsync="last"` (default) ends a parallel group when its last child ends;
 `first` ends it when the first child ends, truncating the rest; an identifier
 ends it when that child ends.
+
+A `<bed>` with an explicit `end` can extend the group beyond the `endsync`
+result. The `endsync` still decides when the other children stop; the bed
+only keeps the group alive for its own tail. An explicit bed end before its
+own start is invalid (S26).
 
 ### 6.6 Worked example
 
@@ -651,6 +658,10 @@ A `<bed>` is mixed under the other items of its `<par>`. With `duck="true"`, it
 is attenuated by `mix/@duck` dB while any `role="voice"` item is active, and
 returns to its own gain when no voice is active. `fade-in` and `fade-out`
 apply at the bed's own edges, not at duck transitions.
+
+A bed that should trail after the last voice needs an explicit `end`: the
+par would otherwise end with the speech. Silence for the tail is not needed;
+the bed itself keeps the group open (§6.5).
 
 ### 8.5 Pools and separators
 
@@ -791,6 +802,7 @@ a conforming renderer MUST enforce them.
 | S23 | `<ad>` is a child of a `<seq>`, never of a `<par>`. |
 | S24 | `<ad>` contains no nested `<ad>` and no `<chapter>`. |
 | S25 | Every `<postproduction>` effect is applied, in document order, before loudness normalization. |
+| S26 | A `<bed>` explicit `end` does not resolve before its start. |
 
 ## 12. Examples
 
@@ -806,7 +818,7 @@ a conforming renderer MUST enforce them.
 | `08-separator-pools.xml` | Pool orders, gains, gaps, trims, fades. |
 | `09-panel-crosstalk.xml` | Three-way overlap, laughter, style overrides. |
 | `10-fiction-styles.xml` | Nested sequences overriding speed, pitch, style. |
-| `11-complex.xml` | Everything at once: four voices, three pools, two language layers, priming, overlap, external audio, inline markup, a mastering chain, hidden chapter, three outputs. |
+| `11-complex.xml` | Everything at once: four voices, three pools, two language layers, priming, overlap, external audio, inline markup, a mastering chain, a trailing outro bed, hidden chapter, three outputs. |
 | `12-ads.xml` | Empty advertising blocks (publisher-placed pre-, mid-, and post-rolls) and a filled block with a host-read line and a produced spot. |
 
 Run `tools/validate.sh` to check them all.
