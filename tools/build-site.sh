@@ -26,6 +26,7 @@ render() {
     relative=$3
     target=$4
     pandoc --from=gfm --to=html5 --standalone \
+        --highlight-style=tango \
         --template="$here/site/template.html" \
         --variable "root=$relative" \
         --variable "authors=$authors" \
