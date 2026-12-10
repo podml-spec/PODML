@@ -1,6 +1,6 @@
 # PODML examples
 
-Eleven complete documents. All of them validate against
+Twelve complete documents. All of them validate against
 `schema/v1/podml.xsd`.
 
 | File | Demonstrates |
@@ -16,6 +16,7 @@ Eleven complete documents. All of them validate against
 | [`09-panel-crosstalk.xml`](09-panel-crosstalk.xml) | Three-way overlap, laughter as style, a reduced-emphasis aside. |
 | [`10-fiction-styles.xml`](10-fiction-styles.xml) | Nested sequences overriding speed, pitch, and style; MP4, WAV, and MP3 outputs. |
 | [`11-complex.xml`](11-complex.xml) | Everything at once: four voices, three pools, two language layers, priming split, overlap, external audio, inline markup, hidden chapter, three outputs. |
+| [`12-ad-slots.xml`](12-ad-slots.xml) | Pre-, mid-, and post-roll `<ad-slot>` insertion points next to chapter marks; the slots produce no audio. |
 
 ## Notes
 

@@ -6,9 +6,10 @@
 
 PODML is an XML vocabulary for describing a complete audio programme: who
 speaks, what they say, how it is synthesized, which sounds are mixed with it,
-how it is timed, and how it is encoded. A PODML document is a *description*,
-not a program. It contains no code, no expressions, and no instructions that a
-renderer must interpret beyond the rules in this specification.
+where advertising may be inserted, how it is timed, and how it is encoded. A
+PODML document is a *description*, not a program. It contains no code, no
+expressions, and no instructions that a renderer must interpret beyond the
+rules in this specification.
 
 PODML is designed for generated programmes as much as for hand-written ones:
 a document can be produced by a person, by a template, or by a language model,
@@ -400,7 +401,16 @@ A chapter mark at the position where it appears.
 
 Chapters are not timed: their position is derived from the timeline (§9).
 
-### 5.17 `<outputs>` and `<output>`
+### 5.17 `<ad-slot>`
+
+An insertion point for advertising. The element is empty and produces no audio:
+it records *where advertising may be placed*, not *that advertising exists*.
+
+`<ad-slot>` has no attributes. Its position is derived exactly like a chapter's
+(§9.1), and it MUST be a child of a `<seq>` (S23). Who fills the slot, with
+which campaign, and how many ads is outside this specification.
+
+### 5.18 `<outputs>` and `<output>`
 
 One element per file to produce.
 
@@ -627,7 +637,7 @@ After mixing, the programme is normalized to `mix/@loudness` with a true-peak
 limit of `mix/@true-peak`. Normalization is the last processing step and MUST
 not be applied per item.
 
-## 9. Chapters and artwork
+## 9. Chapters, ad slots, and artwork
 
 ### 9.1 Chapter positions
 
@@ -650,6 +660,28 @@ publication time, the chapter keeps its title and loses its image.
 `show/artwork` is the episode cover. Outputs with `artwork="true"` embed it.
 Outputs that cannot carry artwork MUST either set `artwork="false"` or be
 reported as invalid (S18).
+
+### 9.4 Ad slot positions
+
+An `<ad-slot>` marks a possible insertion point, not a break in the audio: a
+renderer MUST NOT synthesize, insert, or reserve any audio for it. Its position
+is derived exactly like a chapter's: the start of the next timed item in the
+same sequence, or the end of that sequence.
+
+A renderer MUST expose the resolved position of every ad slot to the
+publication step, together with the episode duration, so that a host can place
+markers without re-parsing the document.
+
+Two slots MAY resolve to the same instant; they denote separate opportunities
+for an ad server. Authors SHOULD avoid duplicates and SHOULD place slots on
+chapter boundaries — never inside a `<par>`.
+
+Whether a slot becomes a pre-roll, a mid-roll, or a post-roll is the
+publisher's classification of its position; PODML does not label it.
+
+Advertising audio, when inserted, shifts everything after it — chapter marks
+and their images included. That post-insertion timeline is outside this
+specification: the document describes the clean programme.
 
 ## 10. Outputs
 
@@ -706,6 +738,7 @@ a conforming renderer MUST enforce them.
 | S20 | `date` is a real calendar date. |
 | S21 | `img` resolves locally when it is not an absolute URL. |
 | S22 | Unknown elements or attributes are rejected, not ignored. |
+| S23 | `<ad-slot>` is a child of a `<seq>`, never of a `<par>`. |
 
 ## 12. Examples
 
@@ -722,6 +755,7 @@ a conforming renderer MUST enforce them.
 | `09-panel-crosstalk.xml` | Three-way overlap, laughter, style overrides. |
 | `10-fiction-styles.xml` | Nested sequences overriding speed, pitch, style. |
 | `11-complex.xml` | Everything at once: four voices, three pools, two language layers, priming, overlap, external audio, inline markup, hidden chapter, three outputs. |
+| `12-ad-slots.xml` | Pre-, mid-, and post-roll insertion points that produce no audio. |
 
 Run `tools/validate.sh` to check them all.
 

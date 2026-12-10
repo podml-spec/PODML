@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-12-02" lang="en">
+  <show name="The Long Read" kind="podcast">
+    <artwork src="artwork/long-read.png"/>
+  </show>
+  <title>Episode 7: Three Bridges</title>
+
+  <voices>
+    <voice id="host" provider="example-tts" model="voice-engine-1" name="Aster"/>
+  </voices>
+
+  <timeline>
+    <seq>
+      <!-- A pre-roll opportunity: nothing timed comes before it, so it resolves
+           to the very start. The slot itself produces no audio. -->
+      <ad-slot/>
+      <chapter title="Opening"/>
+      <speech speaker="host">Welcome to The Long Read.</speech>
+
+      <chapter title="The first bridge"/>
+      <speech speaker="host">The first bridge was built in 1894 and widened twice.</speech>
+
+      <!-- A mid-roll opportunity between two chapters. Whoever inserts
+           advertising moves everything after it and recalculates the chapter
+           marks there; this document describes the clean programme only. -->
+      <ad-slot/>
+      <chapter title="The second bridge"/>
+      <speech speaker="host">The second bridge carries a railway and nothing else.</speech>
+
+      <ad-slot/>
+      <chapter title="The third bridge"/>
+      <speech speaker="host">The third bridge is a footpath with a very good view.</speech>
+
+      <!-- At the end of the sequence: a post-roll opportunity. -->
+      <ad-slot/>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <output file="long-read-07.m4a" container="mp4" codec="aac" bitrate="128k"/>
+  </outputs>
+</episode>

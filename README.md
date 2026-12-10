@@ -34,7 +34,7 @@ where it can.
 ```
 spec/v1/index.md        normative specification
 schema/v1/podml.xsd     normative XML Schema
-examples/*.xml          eleven complete, validating documents
+examples/*.xml          twelve complete, validating documents
 examples/README.md      what each example demonstrates
 tools/validate.sh       validate every example against the schema
 ```
@@ -227,6 +227,10 @@ external audio, inline markup, hidden chapters, and three outputs:
 
 The same document is `examples/11-complex.xml` and is covered by
 `tools/validate.sh`.
+
+Advertising is a position, not audio: `<ad-slot/>` marks where a host may
+insert a break, and the document itself stays ad-free. See
+`examples/12-ad-slots.xml`.
 
 ## Design principles
 

@@ -277,16 +277,20 @@
     <xs:attribute name="hidden" type="xs:boolean" default="false"/>
   </xs:complexType>
 
+  <!-- An insertion point for advertising. Empty: it produces no audio. -->
+  <xs:complexType name="AdSlotType"/>
+
   <xs:group name="TimelineContent">
     <xs:choice>
-      <xs:element name="seq"/>
-      <xs:element name="par"/>
-      <xs:element name="speech"/>
-      <xs:element name="audio"/>
-      <xs:element name="bed"/>
-      <xs:element name="pause"/>
-      <xs:element name="separator"/>
-      <xs:element name="chapter"/>
+      <xs:element ref="seq"/>
+      <xs:element ref="par"/>
+      <xs:element ref="speech"/>
+      <xs:element ref="audio"/>
+      <xs:element ref="bed"/>
+      <xs:element ref="pause"/>
+      <xs:element ref="separator"/>
+      <xs:element ref="chapter"/>
+      <xs:element ref="ad-slot"/>
     </xs:choice>
   </xs:group>
 
@@ -472,5 +476,6 @@
   <xs:element name="pause" type="PauseType"/>
   <xs:element name="separator" type="SeparatorType"/>
   <xs:element name="chapter" type="ChapterType"/>
+  <xs:element name="ad-slot" type="AdSlotType"/>
 
 </xs:schema>
