@@ -27,6 +27,7 @@ the root `version` attribute track the major version.
 - `tools/validate.sh` to check all examples.
 - Static site build (`tools/build-site.sh`) and a GitHub Pages workflow for
   <https://podml.org>.
+- A `Renderer` link in the site navigation, pointing at `talkmaster`.
 - Semantic rules S1–S24 for everything the schema cannot express.
 
 ### Fixed
