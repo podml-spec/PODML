@@ -18,7 +18,8 @@ cp "$root"/examples/*.xml "$site/examples/"
 cp "$root/schema/v1/podml.xsd" "$site/schema/v1/"
 : > "$site/.nojekyll"
 
-authors=$(pandoc --from=gfm --to=html5 "$root/AUTHORS")
+authors=$(pandoc --from=gfm --to=html5 --wrap=none "$root/AUTHORS" \
+    | sed -E 's#<a href="mailto:([^"]+)">[^<]*</a>#\&lt;\1\&gt;#g')
 
 render() {
     file=$1
