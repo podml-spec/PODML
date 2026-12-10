@@ -671,8 +671,7 @@ publication time, the chapter keeps its title and loses its image.
 ### 9.3 Artwork
 
 `show/artwork` is the episode cover. Outputs with `artwork="true"` embed it.
-Outputs that cannot carry artwork MUST either set `artwork="false"` or be
-reported as invalid (S18).
+Outputs that cannot carry artwork ignore it (S18).
 
 ### 9.4 Advertising positions
 
@@ -709,8 +708,9 @@ insertion.
 | `mp3` | `mp3` | yes | no | no |
 
 A codec that does not belong to the container is invalid (S16). A bitrate on a
-lossless output is invalid (S17). `chapters="true"` or `artwork="true"` on a
-container that cannot carry them is invalid (S18).
+lossless output is invalid (S17). `chapters` and `artwork` on a container that
+cannot carry them are ignored (S18); authors SHOULD set them to `false` for
+clarity.
 
 ### 10.2 Multiple outputs
 
@@ -747,7 +747,7 @@ a conforming renderer MUST enforce them.
 | S15 | `endsync` names a child of that `<par>`, or is `first`/`last`. |
 | S16 | `codec` belongs to `container`. |
 | S17 | `bitrate` appears only with a lossy codec. |
-| S18 | `chapters`/`artwork` are `false` for containers that cannot carry them. |
+| S18 | `chapters`/`artwork` on containers that cannot carry them are ignored, not errors. |
 | S19 | Output files are unique and do not collide with asset paths. |
 | S20 | `date` is a real calendar date. |
 | S21 | `img` resolves locally when it is not an absolute URL. |
