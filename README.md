@@ -75,8 +75,8 @@ A minimal episode:
 
 A complex episode — four voices, three sound pools, two pronunciation layers,
 a priming conflict, nested parallel and sequential groups, deliberate overlap,
-external audio, inline synthesis that splits one speech into several units, an
-empty ad marker, hidden chapters, and three outputs:
+external audio, inline synthesis that splits one speech into several units, a
+Brawndo spot with its own music bed, hidden chapters, and three outputs:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -217,9 +217,26 @@ empty ad marker, hidden chapters, and three outputs:
 
       <separator pool="crowd"/>
 
-      <!-- Marking only: an empty <ad/> is a zero-length position the publisher
-           may fill. It renders no audio and shifts nothing on its own. -->
-      <ad/>
+      <!-- A filled block is content: a host-read spot over its own music bed,
+           mixed and timed like any other par. Because it has duration, every
+           chapter after it starts later than in the clean programme. -->
+      <ad>
+        <par endsync="last">
+          <bed src="music/brawndo-jingle.wav" gain="-16" duck="true"
+               fade-in="300ms" fade-out="1.5s"/>
+          <seq>
+            <speech id="brawndo-1" speaker="host" style="excited">
+              This episode is brought to you by Brawndo, the Thirst Mutilator.
+            </speech>
+            <speech speaker="cohost" style="warm">
+              It has <emphasis level="strong">electrolytes</emphasis>.
+            </speech>
+            <speech speaker="host" style="excited">
+              It is what plants crave.
+            </speech>
+          </seq>
+        </par>
+      </ad>
 
       <chapter title="Closing"/>
       <par endsync="closing">
