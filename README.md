@@ -75,7 +75,8 @@ A minimal episode:
 
 A complex episode — four voices, three sound pools, two pronunciation layers,
 a priming conflict, nested parallel and sequential groups, deliberate overlap,
-external audio, inline markup, hidden chapters, and three outputs:
+external audio, inline synthesis that splits one speech into several units, an
+empty ad marker, hidden chapters, and three outputs:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -191,6 +192,20 @@ external audio, inline markup, hidden chapters, and three outputs:
         and a <emphasis level="reduced">very</emphasis> optimistic poster.
       </speech>
 
+      <!-- One <speech> can contain several synthesis units: <isolate/> forces a
+           new engine call, so a phrase that drifts cannot bleed into the next.
+           Inside the text, breaks, prosody, and emphasis nest. -->
+      <speech id="host-3" speaker="host">
+        A short demo:<break time="200ms"/>
+        <prosody rate="0.9" pitch="-1">
+          first <emphasis level="strong">slow</emphasis> and clear,
+          <break time="300ms"/>
+          then <emphasis level="reduced">barely there</emphasis>
+        </prosody>.
+        <isolate/>
+        This sentence starts a fresh synthesis unit.
+      </speech>
+
       <separator pool="riser"/>
 
       <chapter title="The interview"/>
@@ -201,6 +216,10 @@ external audio, inline markup, hidden chapters, and three outputs:
       <speech speaker="cohost" style="laughing">That recording is older than the timetable.</speech>
 
       <separator pool="crowd"/>
+
+      <!-- Marking only: an empty <ad/> is a zero-length position the publisher
+           may fill. It renders no audio and shifts nothing on its own. -->
+      <ad/>
 
       <chapter title="Closing"/>
       <par endsync="closing">
