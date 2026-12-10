@@ -158,6 +158,35 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="FrequencyType">
+    <xs:restriction base="xs:decimal">
+      <xs:minExclusive value="0"/>
+      <xs:maxInclusive value="48000"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="QType">
+    <xs:restriction base="xs:decimal">
+      <xs:minExclusive value="0"/>
+      <xs:maxInclusive value="20"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RatioType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="20"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EqType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="peak"/>
+      <xs:enumeration value="low-shelf"/>
+      <xs:enumeration value="high-shelf"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:simpleType name="EmphasisLevelType">
     <xs:restriction base="xs:string">
       <xs:enumeration value="strong"/>
@@ -337,6 +366,7 @@
         <xs:element ref="pronunciation" minOccurs="0" maxOccurs="unbounded"/>
         <xs:element ref="priming" minOccurs="0"/>
         <xs:element ref="mix" minOccurs="0"/>
+        <xs:element ref="postproduction" minOccurs="0"/>
         <xs:element ref="timeline"/>
         <xs:element ref="outputs"/>
       </xs:sequence>
@@ -453,6 +483,47 @@
       <xs:attribute name="sample-rate" type="SampleRateType" default="48000"/>
       <xs:attribute name="crossfade" type="DurationType" default="0.65s"/>
       <xs:attribute name="duck" type="GainType" default="-12"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="postproduction">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="high-pass">
+          <xs:complexType>
+            <xs:attribute name="frequency" type="FrequencyType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="low-pass">
+          <xs:complexType>
+            <xs:attribute name="frequency" type="FrequencyType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="equalizer">
+          <xs:complexType>
+            <xs:attribute name="type" type="EqType" default="peak"/>
+            <xs:attribute name="frequency" type="FrequencyType" use="required"/>
+            <xs:attribute name="gain" type="GainType" use="required"/>
+            <xs:attribute name="q" type="QType"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="compressor">
+          <xs:complexType>
+            <xs:attribute name="threshold" type="GainType" use="required"/>
+            <xs:attribute name="ratio" type="RatioType" default="2"/>
+            <xs:attribute name="attack" type="DurationType" default="20ms"/>
+            <xs:attribute name="release" type="DurationType" default="250ms"/>
+            <xs:attribute name="makeup" type="GainType" default="0"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="limiter">
+          <xs:complexType>
+            <xs:attribute name="ceiling" type="GainType" default="-1"/>
+            <xs:attribute name="attack" type="DurationType" default="5ms"/>
+            <xs:attribute name="release" type="DurationType" default="50ms"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
     </xs:complexType>
   </xs:element>
 

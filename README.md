@@ -79,7 +79,8 @@ A minimal episode:
 A complex episode — four voices, three sound pools, two pronunciation layers,
 a priming conflict, nested parallel and sequential groups, deliberate overlap,
 external audio, inline synthesis that splits one speech into several units, a
-Brawndo spot with its own music bed, hidden chapters, and three outputs:
+Brawndo spot with its own music bed, a mastering chain, hidden chapters, and
+three outputs:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -153,6 +154,15 @@ Brawndo spot with its own music bed, hidden chapters, and three outputs:
        applies between adjacent voice items; duck is how far a bed drops while
        someone speaks. -->
   <mix loudness="-16" true-peak="-1" sample-rate="48000" crossfade="0.5s" duck="-14"/>
+
+  <!-- Optional mastering chain on the mixed programme, applied in document
+       order before loudness normalization. Bass boost is a low shelf. -->
+  <postproduction>
+    <high-pass frequency="80"/>
+    <equalizer type="low-shelf" frequency="100" gain="2"/>
+    <compressor threshold="-18" ratio="2.5" attack="20ms" release="250ms" makeup="2"/>
+    <limiter ceiling="-1" release="80ms"/>
+  </postproduction>
 
   <timeline>
     <seq>

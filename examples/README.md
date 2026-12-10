@@ -15,7 +15,7 @@ Twelve complete documents. All of them validate against
 | [`08-separator-pools.xml`](08-separator-pools.xml) | Pool orders (`cycle`, `random`, `first`), gains, gaps, trims, fades. |
 | [`09-panel-crosstalk.xml`](09-panel-crosstalk.xml) | Three-way overlap, laughter as style, a reduced-emphasis aside. |
 | [`10-fiction-styles.xml`](10-fiction-styles.xml) | Nested sequences overriding speed, pitch, and style; MP4, WAV, and MP3 outputs. |
-| [`11-complex.xml`](11-complex.xml) | Everything at once: four voices, three pools, two language layers, priming split, overlap, external audio, inline synthesis with `<isolate/>`, a Brawndo spot with its own music bed, hidden chapter, three outputs. |
+| [`11-complex.xml`](11-complex.xml) | Everything at once: four voices, three pools, two language layers, priming split, overlap, external audio, inline synthesis with `<isolate/>`, a Brawndo spot with its own music bed, a mastering chain, hidden chapter, three outputs. |
 | [`12-ads.xml`](12-ads.xml) | Empty `<ad/>` blocks for publisher-placed pre-, mid-, and post-rolls, plus a filled `<ad>` with a host-read line and a produced spot. |
 
 ## Notes

@@ -109,6 +109,7 @@ episode
 ├── pronunciation*       zero or more rule layers, optionally per language
 ├── priming?             conflict declarations
 ├── mix?                 mixing and levelling parameters
+├── postproduction?      optional mastering chain
 ├── timeline             the programme itself
 └── outputs              one or more output files
 ```
@@ -189,6 +190,14 @@ XML Schema defaults are only seen by schema-aware parsers:
 | `output/@chapters` | `true` |
 | `output/@artwork` | `true` |
 | `pool/@order` | `cycle` |
+| `equalizer/@type` | `peak` |
+| `compressor/@ratio` | `2` |
+| `compressor/@attack` | `20ms` |
+| `compressor/@release` | `250ms` |
+| `compressor/@makeup` | `0` |
+| `limiter/@ceiling` | `-1` |
+| `limiter/@attack` | `5ms` |
+| `limiter/@release` | `50ms` |
 
 ### 4.8 Seeding
 
@@ -438,6 +447,23 @@ One element per file to produce.
 | `chapters` | no | Write chapter marks. Default `true`. |
 | `artwork` | no | Embed cover art. Default `true`. |
 
+### 5.19 `<postproduction>`
+
+An optional mastering chain for the mixed programme. Effects apply in
+document order (§8.7).
+
+| Element | Attributes | Meaning |
+| --- | --- | --- |
+| `<high-pass>` | `frequency` | Remove everything below the frequency. |
+| `<low-pass>` | `frequency` | Remove everything above the frequency. |
+| `<equalizer>` | `type` (`peak`, `low-shelf`, `high-shelf`; default `peak`), `frequency`, `gain`, `q` | Shape a band. `q` applies to peaks; shelves use a gentle slope. A bass boost is a `low-shelf`. |
+| `<compressor>` | `threshold`, `ratio` (default 2), `attack` (default 20ms), `release` (default 250ms), `makeup` (default 0) | Reduce dynamics above the threshold; `makeup` raises the result. |
+| `<limiter>` | `ceiling` (default −1), `attack` (default 5ms), `release` (default 50ms) | Keep peaks below the ceiling. |
+
+Frequencies are Hz, gains and thresholds are dB, durations use §4.3.
+Effects are implementation-independent: a renderer maps them to its own DSP,
+but their order and their parameter meaning are fixed.
+
 ## 6. Timing model
 
 ### 6.1 Two structures
@@ -650,6 +676,16 @@ After mixing, the programme is normalized to `mix/@loudness` with a true-peak
 limit of `mix/@true-peak`. Normalization is the last processing step and MUST
 not be applied per item.
 
+### 8.7 Postproduction
+
+After the buses are mixed, the optional `<postproduction>` chain runs on the
+whole programme, in document order. Only then does loudness normalization
+apply; `true-peak` remains the final ceiling.
+
+The chain is applied once, not per output: every output shares the mastered
+mix. A renderer MUST apply every declared effect; silently skipping an
+unsupported one is invalid (S25).
+
 ## 9. Chapters, ad slots, and artwork
 
 ### 9.1 Chapter positions
@@ -754,6 +790,7 @@ a conforming renderer MUST enforce them.
 | S22 | Unknown elements or attributes are rejected, not ignored. |
 | S23 | `<ad>` is a child of a `<seq>`, never of a `<par>`. |
 | S24 | `<ad>` contains no nested `<ad>` and no `<chapter>`. |
+| S25 | Every `<postproduction>` effect is applied, in document order, before loudness normalization. |
 
 ## 12. Examples
 
@@ -769,7 +806,7 @@ a conforming renderer MUST enforce them.
 | `08-separator-pools.xml` | Pool orders, gains, gaps, trims, fades. |
 | `09-panel-crosstalk.xml` | Three-way overlap, laughter, style overrides. |
 | `10-fiction-styles.xml` | Nested sequences overriding speed, pitch, style. |
-| `11-complex.xml` | Everything at once: four voices, three pools, two language layers, priming, overlap, external audio, inline markup, hidden chapter, three outputs. |
+| `11-complex.xml` | Everything at once: four voices, three pools, two language layers, priming, overlap, external audio, inline markup, a mastering chain, hidden chapter, three outputs. |
 | `12-ads.xml` | Empty advertising blocks (publisher-placed pre-, mid-, and post-rolls) and a filled block with a host-read line and a produced spot. |
 
 Run `tools/validate.sh` to check them all.

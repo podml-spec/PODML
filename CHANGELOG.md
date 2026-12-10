@@ -11,6 +11,8 @@ the root `version` attribute track the major version.
 - Normative specification `spec/v1/index.md` covering document structure,
   timing, speech, pronunciation, priming, mixing, chapters, and outputs.
 - XSD 1.0 schema `schema/v1/podml.xsd`.
+- `<postproduction>` mastering chain: high-pass, low-pass, equalizer, compressor,
+  limiter, applied in document order before loudness normalization.
 - `<ad>` timeline blocks for advertising. Empty marks a spot the publisher may
   fill; filled carries the advertisement itself as speech, audio, or both.
 - Twelve validating example documents in `examples/`.
