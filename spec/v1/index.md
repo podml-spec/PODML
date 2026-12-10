@@ -401,14 +401,27 @@ A chapter mark at the position where it appears.
 
 Chapters are not timed: their position is derived from the timeline (§9).
 
-### 5.17 `<ad-slot>`
+### 5.17 `<ad>`
 
-An insertion point for advertising. The element is empty and produces no audio:
-it records *where advertising may be placed*, not *that advertising exists*.
+An advertising block. The element has two modes:
 
-`<ad-slot>` has no attributes. Its position is derived exactly like a chapter's
-(§9.1), and it MUST be a child of a `<seq>` (S23). Who fills the slot, with
-which campaign, and how many ads is outside this specification.
+- **Empty** — `<ad/>` marks a place where the publisher may insert
+  advertising. It produces no audio and has zero duration.
+- **Filled** — `<ad>…</ad>` contains the advertisement itself: spoken lines,
+  produced spots, music beds, pauses. Its children play in sequence, like the
+  children of a `<seq>`, and are part of the mix and of the episode duration.
+
+`<ad>` MUST be a child of a `<seq>` (S23) and MUST NOT contain another `<ad>`
+or a `<chapter>` (S24). It has no attributes.
+
+Filled advertising is ordinary content to a renderer: it is synthesized and
+mixed like everything else, and its cache keys follow the same rules. What
+makes it an `<ad>` is meaning, not processing: a publisher can see that the
+audio is advertising, disclose it, account for it, or replace it where the host
+supports replacement.
+
+An empty `<ad/>` is the only case in which the document asks someone else to
+add audio. Its position resolves like a chapter's (§9.1).
 
 ### 5.18 `<outputs>` and `<output>`
 
@@ -661,27 +674,28 @@ publication time, the chapter keeps its title and loses its image.
 Outputs that cannot carry artwork MUST either set `artwork="false"` or be
 reported as invalid (S18).
 
-### 9.4 Ad slot positions
+### 9.4 Advertising positions
 
-An `<ad-slot>` marks a possible insertion point, not a break in the audio: a
+An empty `<ad/>` marks a possible insertion point, not a break in the audio: a
 renderer MUST NOT synthesize, insert, or reserve any audio for it. Its position
 is derived exactly like a chapter's: the start of the next timed item in the
 same sequence, or the end of that sequence.
 
-A renderer MUST expose the resolved position of every ad slot to the
-publication step, together with the episode duration, so that a host can place
-markers without re-parsing the document.
+A filled `<ad>` is content. It occupies its own duration, and the next timed
+item starts after it.
 
-Two slots MAY resolve to the same instant; they denote separate opportunities
-for an ad server. Authors SHOULD avoid duplicates and SHOULD place slots on
-chapter boundaries — never inside a `<par>`.
+A renderer MUST expose every ad block to the publication step: for an empty one
+the resolved position and the episode duration; for a filled one its start and
+end. That lets a host place markers or replace the advertisement without
+re-parsing the document.
 
-Whether a slot becomes a pre-roll, a mid-roll, or a post-roll is the
+Whether a block becomes a pre-roll, a mid-roll, or a post-roll is the
 publisher's classification of its position; PODML does not label it.
 
-Advertising audio, when inserted, shifts everything after it — chapter marks
-and their images included. That post-insertion timeline is outside this
-specification: the document describes the clean programme.
+If a publisher inserts or replaces advertising, everything after it shifts —
+chapter marks and their images included. That post-insertion timeline is
+outside this specification: the document describes the programme before
+insertion.
 
 ## 10. Outputs
 
@@ -738,7 +752,8 @@ a conforming renderer MUST enforce them.
 | S20 | `date` is a real calendar date. |
 | S21 | `img` resolves locally when it is not an absolute URL. |
 | S22 | Unknown elements or attributes are rejected, not ignored. |
-| S23 | `<ad-slot>` is a child of a `<seq>`, never of a `<par>`. |
+| S23 | `<ad>` is a child of a `<seq>`, never of a `<par>`. |
+| S24 | `<ad>` contains no nested `<ad>` and no `<chapter>`. |
 
 ## 12. Examples
 
@@ -755,7 +770,7 @@ a conforming renderer MUST enforce them.
 | `09-panel-crosstalk.xml` | Three-way overlap, laughter, style overrides. |
 | `10-fiction-styles.xml` | Nested sequences overriding speed, pitch, style. |
 | `11-complex.xml` | Everything at once: four voices, three pools, two language layers, priming, overlap, external audio, inline markup, hidden chapter, three outputs. |
-| `12-ad-slots.xml` | Pre-, mid-, and post-roll insertion points that produce no audio. |
+| `12-ads.xml` | Empty advertising blocks (publisher-placed pre-, mid-, and post-rolls) and a filled block with a host-read line and a produced spot. |
 
 Run `tools/validate.sh` to check them all.
 

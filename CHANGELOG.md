@@ -11,11 +11,11 @@ the root `version` attribute track the major version.
 - Normative specification `spec/v1/index.md` covering document structure,
   timing, speech, pronunciation, priming, mixing, chapters, and outputs.
 - XSD 1.0 schema `schema/v1/podml.xsd`.
-- `<ad-slot>` timeline marker for advertising insertion points. It produces no
-  audio; the document describes the clean programme.
+- `<ad>` timeline blocks for advertising. Empty marks a spot the publisher may
+  fill; filled carries the advertisement itself as speech, audio, or both.
 - Twelve validating example documents in `examples/`.
 - `tools/validate.sh` to check all examples.
-- Semantic rules S1–S23 for everything the schema cannot express.
+- Semantic rules S1–S24 for everything the schema cannot express.
 
 ### Fixed
 
@@ -31,6 +31,6 @@ the root `version` attribute track the major version.
 - Priming conflicts are declared data (`<priming>`), not renderer heuristics.
 - Pronunciation is layered by language and scoped to speech only.
 - Chapters are marks in the timeline, not a separate timed list.
-- Ad slots are positions, not audio. Advertising and the chapter shifting it
-  causes are the publisher's job.
+- Ad blocks are part of the timeline: empty ones are positions, filled ones are
+  content. The publisher inserts, replaces, and shifts chapters.
 - All asset paths are relative and confined to the document directory.

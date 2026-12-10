@@ -228,9 +228,9 @@ external audio, inline markup, hidden chapters, and three outputs:
 The same document is `examples/11-complex.xml` and is covered by
 `tools/validate.sh`.
 
-Advertising is a position, not audio: `<ad-slot/>` marks where a host may
-insert a break, and the document itself stays ad-free. See
-`examples/12-ad-slots.xml`.
+Advertising lives on the timeline: `<ad/>` marks a spot the publisher may
+fill, while `<ad>…</ad>` carries your own spot — a spoken line, a produced
+audio file, or both. See `examples/12-ads.xml`.
 
 ## Design principles
 

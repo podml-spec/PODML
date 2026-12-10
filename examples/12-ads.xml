@@ -11,28 +11,33 @@
 
   <timeline>
     <seq>
-      <!-- A pre-roll opportunity: nothing timed comes before it, so it resolves
-           to the very start. The slot itself produces no audio. -->
-      <ad-slot/>
+      <!-- Empty: the publisher may insert a pre-roll here. Nothing is rendered
+           for this element, and its position resolves like a chapter's. -->
+      <ad/>
       <chapter title="Opening"/>
       <speech speaker="host">Welcome to The Long Read.</speech>
 
       <chapter title="The first bridge"/>
       <speech speaker="host">The first bridge was built in 1894 and widened twice.</speech>
 
-      <!-- A mid-roll opportunity between two chapters. Whoever inserts
-           advertising moves everything after it and recalculates the chapter
-           marks there; this document describes the clean programme only. -->
-      <ad-slot/>
+      <!-- Filled: the advertisement is part of this programme. A host-read line
+           followed by a produced spot, mixed like any other content. -->
+      <ad>
+        <speech speaker="host">This episode is supported by Rivet Tools.</speech>
+        <audio src="spots/rivet-tools-20s.wav" role="voice"/>
+      </ad>
+
       <chapter title="The second bridge"/>
       <speech speaker="host">The second bridge carries a railway and nothing else.</speech>
 
-      <ad-slot/>
+      <!-- Empty again: a mid-roll opportunity between two chapters. -->
+      <ad/>
+
       <chapter title="The third bridge"/>
       <speech speaker="host">The third bridge is a footpath with a very good view.</speech>
 
-      <!-- At the end of the sequence: a post-roll opportunity. -->
-      <ad-slot/>
+      <!-- Empty at the end of the sequence: a post-roll opportunity. -->
+      <ad/>
     </seq>
   </timeline>
 
