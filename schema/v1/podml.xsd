@@ -454,6 +454,9 @@
             <xs:attribute name="order" type="OrderType" default="cycle"/>
             <xs:attribute name="gain" type="GainType"/>
             <xs:attribute name="gap" type="DurationType"/>
+            <xs:attribute name="credit" type="xs:string"/>
+            <xs:attribute name="copyright" type="xs:string"/>
+            <xs:attribute name="source" type="xs:anyURI"/>
           </xs:complexType>
         </xs:element>
       </xs:sequence>

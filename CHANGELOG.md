@@ -12,7 +12,8 @@ the root `version` attribute track the major version.
   timing, speech, pronunciation, priming, mixing, chapters, and outputs.
 - XSD 1.0 schema `schema/v1/podml.xsd`.
 - Optional `credit`, `copyright`, and `source` attributes on `<artwork>`,
-  `<audio>`, `<bed>`, and chapter images.
+  `<audio>`, `<bed>`, and chapter images, plus pool-level defaults inherited by
+  their items.
 - `<shownotes>` episode metadata with a `type` of `text`, `html`, or `markdown`.
 - `<postproduction>` mastering chain: high-pass, low-pass, equalizer, compressor,
   limiter, applied in document order before loudness normalization.

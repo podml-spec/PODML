@@ -29,7 +29,10 @@ document leaves their content to the publisher.</shownotes>
        defaults for every drawn item; trim and fades on an item apply after the
        draw, so the pool file itself stays untouched. -->
   <sounds>
-    <pool id="sting" order="cycle" gain="-10" gap="0.2s">
+    <pool id="sting" order="cycle" gain="-10" gap="0.2s"
+          credit="Stings by Northbound Studio"
+          copyright="© Northbound Studio"
+          source="https://example.org/northbound/sounds">
       <audio src="sounds/sting-a.wav" role="music"/>
       <audio src="sounds/sting-b.wav" role="music"/>
       <audio src="sounds/sting-c.wav" role="music"/>

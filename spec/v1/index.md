@@ -285,11 +285,18 @@ Pools are named collections of audio assets from which `<separator>` draws
 | `order` | no | `cycle` (default), `random`, `first`. |
 | `gain` | no | Default gain for all items in the pool. |
 | `gap` | no | Silence inserted after each item drawn from this pool. |
+| `credit` | no | Default attribution for the pool's items. |
+| `copyright` | no | Default rights statement for the pool's items. |
+| `source` | no | Default provenance for the pool's items. |
 
 Pool children are `<audio>` elements. They share the `<audio>` definition
 below; `role`, `gain`, `trim`, `fade-in`, and `fade-out` apply to the drawn
 item. `id`, `begin`, and `end` have no meaning inside a pool and SHOULD be
 omitted.
+
+`credit`, `copyright`, and `source` on a pool are defaults for its items. An
+item's own value wins; a missing item value falls back to the pool. This keeps
+a whole sound library credited once instead of on every file.
 
 ### 5.6 `<pronunciation>`
 
@@ -701,6 +708,8 @@ earlier ones.
 
 The drawn item is processed like an `<audio>` with the pool's default gain,
 the separator's `gain` if present, and the pool's `gap` appended as silence.
+Its credit metadata resolves the same way: the item's own value, otherwise the
+pool's.
 
 ### 8.6 Loudness
 
