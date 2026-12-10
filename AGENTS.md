@@ -19,7 +19,9 @@ A change is finished when all of these are true:
    semantic rule (S1, S2, …) in §11 of the specification, with a negative test
    if practical.
 4. `CHANGELOG.md` mentions the change.
-5. The commit is pushed to `origin` (`https://git.moriz.net/rmoriz/podml.git`).
+5. The commit is pushed to both remotes: `origin`
+   (`https://git.moriz.net/rmoriz/podml.git`) and `github`
+   (`https://github.com/podml-spec/PODML.git`).
 
 CI runs the same script: `.github/workflows/validate.yml` and
 `.forgejo/workflows/validate.yml` exist for GitHub and Forgejo and do nothing
