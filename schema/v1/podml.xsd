@@ -146,6 +146,13 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- Frame size of a video output, "width x height" in pixels. -->
+  <xs:simpleType name="VideoSizeType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[1-9][0-9]{1,4}x[1-9][0-9]{1,4}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:simpleType name="InterpretAsType">
     <xs:restriction base="xs:string">
       <xs:enumeration value="year"/>
@@ -582,6 +589,11 @@
             <xs:attribute name="sample-rate" type="SampleRateType"/>
             <xs:attribute name="chapters" type="xs:boolean" default="true"/>
             <xs:attribute name="artwork" type="xs:boolean" default="true"/>
+            <!-- Frame size turns the output into a video: the image covers the
+                 full frame for the whole programme, the mix stays the audio. -->
+            <xs:attribute name="video" type="VideoSizeType"/>
+            <!-- Still image for a video output; falls back to show artwork. -->
+            <xs:attribute name="image" type="xs:string"/>
           </xs:complexType>
         </xs:element>
       </xs:sequence>

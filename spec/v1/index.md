@@ -476,6 +476,8 @@ One element per file to produce.
 | `sample-rate` | no | Output sample rate in Hz. Default: the mix rate. |
 | `chapters` | no | Write chapter marks. Default `true`. |
 | `artwork` | no | Embed cover art. Default `true`. |
+| `video` | no | Frame size `WIDTHxHEIGHT`, e.g. `1080x1920`. Turns the output into a video (§10.4). |
+| `image` | no | Still image for the video frame. Defaults to the show artwork (S28). |
 
 ### 5.19 `<postproduction>`
 
@@ -789,7 +791,7 @@ insertion.
 A codec that does not belong to the container is invalid (S16). A bitrate on a
 lossless output is invalid (S17). `chapters` and `artwork` on a container that
 cannot carry them are ignored (S18); authors SHOULD set them to `false` for
-clarity.
+clarity. `video` on a container other than `mp4` is invalid (S27).
 
 ### 10.2 Multiple outputs
 
@@ -801,6 +803,21 @@ re-mixing.
 
 `file` is relative to the document directory (S1) and MUST be unique within the
 document (S19). A renderer MUST NOT overwrite a file it also reads as an asset.
+
+### 10.4 Video
+
+`video` names a frame size and turns the output into a video, for platforms that
+take no bare audio — usually vertical for a feed. The programme is unchanged:
+the mix is the audio track, without re-synthesis or re-mixing (§10.2).
+
+One still image covers the frame for the whole duration: `image`, otherwise the
+show artwork (S28). Authors SHOULD give an image that already fits the frame.
+A renderer MAY fit a mismatched image by cropping it or by padding it with a
+blurred copy, and MUST NOT stretch it. Frame rate, pixel format, and profile are
+the renderer's choice; authors SHOULD choose a size the target platform accepts.
+
+Chapter marks carry little meaning in a feed player, so authors SHOULD set
+`chapters="false"` on video outputs and rely on `chapters="true"` elsewhere.
 
 ## 11. Semantic rules
 
@@ -835,6 +852,8 @@ a conforming renderer MUST enforce them.
 | S24 | `<ad>` contains no nested `<ad>` and no `<chapter>`. |
 | S25 | Every `<postproduction>` effect is applied, in document order, before loudness normalization. |
 | S26 | A `<bed>` explicit `end` does not resolve before its start. |
+| S27 | `video` appears only on an `mp4` output. |
+| S28 | A video output resolves an image: its own `image` or the show artwork. |
 
 ## 12. Examples
 
@@ -852,6 +871,7 @@ a conforming renderer MUST enforce them.
 | `10-fiction-styles.xml` | Nested sequences overriding speed, pitch, style. |
 | `11-complex.xml` | Everything at once: four voices, three pools, two language layers, priming, overlap, external audio, inline markup, a mastering chain, a trailing outro bed, hidden chapter, three outputs. |
 | `12-ads.xml` | Empty advertising blocks (publisher-placed pre-, mid-, and post-rolls) and a filled block with a host-read line and a produced spot. |
+| `13-video.xml` | A vertical video output for a feed player, with a still image and the same mix as plain audio. |
 
 Run `tools/validate.sh` to check them all.
 

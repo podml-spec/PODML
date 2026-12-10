@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<episode xmlns="urn:podml:1" version="1" date="2026-03-04" lang="en" seed="13">
+  <show name="Field Notes">
+    <artwork src="artwork/field-notes.png" credit="Cover by Dana Oyelaran"/>
+    <author>Dana Oyelaran</author>
+    <category>Documentary</category>
+  </show>
+  <title>Three Minutes on a Rooftop</title>
+
+  <voices>
+    <voice id="host" provider="example-tts" model="voice-engine-1" name="Aster"/>
+  </voices>
+
+  <timeline>
+    <seq>
+      <speech speaker="host">Field Notes, episode fourteen. This one is recorded on a roof.</speech>
+      <pause time="700ms"/>
+      <speech speaker="host">The city sounds different from up here, and that is the whole point.</speech>
+    </seq>
+  </timeline>
+
+  <outputs>
+    <!-- A vertical frame for a feed that takes no bare audio. The image runs
+         for the full programme, the mix is only the audio track. Chapter marks
+         mean nothing in a feed player, so they stay off. -->
+    <output file="field-notes-14-vertical.mp4" container="mp4" codec="aac"
+            bitrate="128k" video="1080x1920" image="artwork/field-notes-frame.png"
+            chapters="false" artwork="false"/>
+    <!-- The same mix again, as plain audio for the podcast feed. -->
+    <output file="field-notes-14.m4a" container="mp4" codec="aac" bitrate="128k"/>
+  </outputs>
+</episode>

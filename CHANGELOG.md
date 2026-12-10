@@ -19,7 +19,9 @@ the root `version` attribute track the major version.
   limiter, applied in document order before loudness normalization.
 - `<ad>` timeline blocks for advertising. Empty marks a spot the publisher may
   fill; filled carries the advertisement itself as speech, audio, or both.
-- Twelve validating example documents in `examples/`.
+- `video` and `image` on an `<output>`: a still image over the whole programme
+  behind the unchanged mix, for feeds that take no bare audio. Rules S27–S28.
+- Thirteen validating example documents in `examples/`.
 - `tools/validate.sh` to check all examples.
 - Static site build (`tools/build-site.sh`) and a GitHub Pages workflow for
   <https://podml.org>.

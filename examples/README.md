@@ -1,6 +1,6 @@
 # PODML examples
 
-Twelve complete documents. All of them validate against
+Thirteen complete documents. All of them validate against
 `schema/v1/podml.xsd`.
 
 | File | Demonstrates |
@@ -17,6 +17,7 @@ Twelve complete documents. All of them validate against
 | [`10-fiction-styles.xml`](10-fiction-styles.xml) | Nested sequences overriding speed, pitch, and style; MP4, WAV, and MP3 outputs. |
 | [`11-complex.xml`](11-complex.xml) | Everything at once: four voices, three pools, two language layers, priming split, overlap, external audio, inline synthesis with `<isolate/>`, a Brawndo spot with its own music bed, a mastering chain, hidden chapter, three outputs. |
 | [`12-ads.xml`](12-ads.xml) | Empty `<ad/>` blocks for publisher-placed pre-, mid-, and post-rolls, plus a filled `<ad>` with a host-read line and a produced spot. |
+| [`13-video.xml`](13-video.xml) | A vertical 1080x1920 video output with a still image for a feed player, plus the same mix as plain audio. |
 
 ## Notes
 
