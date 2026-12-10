@@ -132,3 +132,18 @@ footer {
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+footer .authors h1 {
+  font-size: 1rem;
+  margin: 0 0 0.4rem;
+  color: var(--fg);
+}
+
+footer .authors p {
+  margin: 0.2rem 0;
+}
+
+footer .authors ul {
+  margin: 0.2rem 0;
+  padding-left: 1.2rem;
+}

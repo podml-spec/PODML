@@ -18,6 +18,8 @@ cp "$root"/examples/*.xml "$site/examples/"
 cp "$root/schema/v1/podml.xsd" "$site/schema/v1/"
 : > "$site/.nojekyll"
 
+authors=$(pandoc --from=gfm --to=html5 "$root/AUTHORS")
+
 render() {
     file=$1
     title=$2
@@ -26,6 +28,7 @@ render() {
     pandoc --from=gfm --to=html5 --standalone \
         --template="$here/site/template.html" \
         --variable "root=$relative" \
+        --variable "authors=$authors" \
         --metadata "title=$title" \
         "$file" -o "$target"
 }
