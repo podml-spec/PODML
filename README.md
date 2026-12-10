@@ -303,6 +303,18 @@ attribute (`version="1"`); both must agree. A future major version becomes
 `urn:podml:2` with its own `spec/v2` and `schema/v2`. Version 1 documents stay
 valid forever.
 
+## Website
+
+The rendered specification lives at <https://podml.org>. `tools/build-site.sh`
+turns the README, the specification, and the example index into static HTML
+with pandoc and copies the examples and the schema alongside, so every relative
+link keeps working. `.github/workflows/pages.yml` deploys `_site` to GitHub
+Pages; `CNAME` points at `podml.org`.
+
+On the GitHub side, set the Pages source to "GitHub Actions" and add
+`podml.org` as the custom domain. DNS needs either the apex A/AAAA records
+GitHub documents, or a `www` CNAME to `<user>.github.io`.
+
 ## License
 
 - Specification and examples: CC BY 4.0 (`LICENSE-spec`).

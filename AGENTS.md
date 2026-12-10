@@ -25,6 +25,11 @@ CI runs the same script: `.github/workflows/validate.yml` and
 `.forgejo/workflows/validate.yml` exist for GitHub and Forgejo and do nothing
 but call `tools/validate.sh`. Keep the logic in the script, not in YAML.
 
+The website is separate: `.github/workflows/pages.yml` calls
+`tools/build-site.sh` and deploys `_site` to GitHub Pages. Changing the README,
+the specification, or the example index means that page changes too; check the
+rendered output locally with `./tools/build-site.sh` before pushing.
+
 ## Layout
 
 ```
@@ -36,6 +41,8 @@ examples/NN-name.xml    one complete document per feature area
 examples/README.md      what each example demonstrates
 tools/validate.sh       the only validation entry point
 tools/check-readme.py   guards the README copy against drift
+tools/build-site.sh     renders README, spec, and examples into _site
+tools/site/             HTML template and stylesheet for the site
 ```
 
 ## Ground rules

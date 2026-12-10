@@ -17,6 +17,8 @@ the root `version` attribute track the major version.
   fill; filled carries the advertisement itself as speech, audio, or both.
 - Twelve validating example documents in `examples/`.
 - `tools/validate.sh` to check all examples.
+- Static site build (`tools/build-site.sh`) and a GitHub Pages workflow for
+  <https://podml.org>.
 - Semantic rules S1–S24 for everything the schema cannot express.
 
 ### Fixed
