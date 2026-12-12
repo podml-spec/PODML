@@ -25,6 +25,13 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- An opaque colour for generated covers: #rrggbb. -->
+  <xs:simpleType name="ColorType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="#[0-9A-Fa-f]{6}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
   <!-- A duration: non-negative number with an optional unit, seconds by default. -->
   <xs:simpleType name="DurationType">
     <xs:restriction base="xs:string">
@@ -410,6 +417,10 @@
         <xs:element name="artwork" minOccurs="0">
           <xs:complexType>
             <xs:attribute name="src" type="xs:string" use="required"/>
+            <xs:attribute name="prompt" type="xs:string"/>
+            <xs:attribute name="provider" type="xs:string"/>
+            <xs:attribute name="model" type="xs:string"/>
+            <xs:attribute name="color" type="ColorType"/>
             <xs:attribute name="credit" type="xs:string"/>
             <xs:attribute name="copyright" type="xs:string"/>
             <xs:attribute name="source" type="xs:anyURI"/>

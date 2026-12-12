@@ -72,11 +72,16 @@ A document is a **conforming PODML 1 document** if:
 A document that violates a MUST-level rule is invalid. An invalid document MUST
 be rejected as a whole; a renderer MUST NOT render part of it.
 
+A document remains conforming when it uses an optional renderer feature such as
+generated artwork (§5.2.1). Whether such a document can be rendered depends on
+the renderer's support for that feature.
+
 ### 2.2 Conforming renderer
 
 A **conforming renderer** MUST:
 
-- accept every conforming document;
+- accept every conforming document that uses only the optional features it
+  supports;
 - resolve the timeline as described in §6;
 - synthesize each synthesis unit exactly once per distinct content and voice
   configuration, or reuse an identical earlier result (§7.4);
@@ -87,6 +92,10 @@ A **conforming renderer** MUST:
 A renderer MAY add implementation-specific configuration (credentials,
 endpoints, cache locations) outside the document. Such configuration MUST NOT
 change the meaning of a document.
+
+Generated artwork (§5.2.1) is an optional renderer feature. A renderer that does
+not support it MUST reject a document that asks for it, naming the unsupported
+`src` value, and MUST NOT treat that value as a file path.
 
 ### 2.3 Conforming validator
 
@@ -241,6 +250,39 @@ pixels, and at most 512 KB after encoding. `artwork` on an output embeds it.
 Artwork, like every sound, MAY carry `credit` (the attribution to publish),
 `copyright` (the rights statement), and `source` (where it came from). These
 are metadata: a renderer embeds the image but never speaks the credit.
+
+### 5.2.1 Generated artwork (optional)
+
+`artwork/@src` is either a local path (S1) or one of the reserved values `card`
+and `auto`. Generated artwork is an optional renderer feature; §2.2 says what a
+renderer that does not support it must do.
+
+| Attribute | Applies to | Meaning |
+| --- | --- | --- |
+| `prompt` | `auto` | REQUIRED there. Text prompt for the image model. |
+| `provider` | `auto` | Optional. Renderer-specific image provider name. |
+| `model` | `auto` | Optional. Renderer-specific model name. |
+| `color` | `card` | Optional. Background colour as `#rrggbb`. |
+
+`card` asks the renderer to draw the cover locally, without a network or an
+external model. The layout is renderer-defined; it SHOULD carry the show name,
+the programme length, and a note that the episode was produced with PODML. The
+result SHOULD follow the artwork sizing rule above.
+
+`auto` asks the renderer to produce the cover with an image model. `prompt` is
+required, must not be empty, and describes the image. `provider` and `model` are
+opaque strings; a renderer MAY use them to select a service or model, and MAY
+document its own defaults. Credentials and endpoints stay renderer
+configuration (§2.2).
+
+A renderer that supports `card` or `auto` MUST resolve the cover before it
+embeds or renders it. It MUST fail the render rather than publish a missing or
+empty image. Caching, regeneration, and any command-line switch are
+renderer-specific.
+
+`prompt`, `provider`, and `model` MUST NOT appear with a path or with `card`;
+`color` MUST NOT appear with a path or with `auto`. Generated values are valid
+only on `show/artwork`; `output/@image` and a chapter's `img` remain paths.
 
 ### 5.3 `<title>`, `<description>`, and `<shownotes>`
 
@@ -768,7 +810,9 @@ publication time, the chapter keeps its title and loses its image.
 ### 9.3 Artwork
 
 `show/artwork` is the episode cover. Outputs with `artwork="true"` embed it.
-Outputs that cannot carry artwork ignore it (S18).
+Outputs that cannot carry artwork ignore it (S18). When the artwork is
+generated (§5.2.1), the renderer resolves it before embedding, and video
+outputs use the resolved cover (S28).
 
 ### 9.4 Advertising positions
 
@@ -845,7 +889,7 @@ a conforming renderer MUST enforce them.
 
 | Rule | Requirement |
 | --- | --- |
-| S1 | Every `src`, `img`, and `file` path is relative, stays inside the document directory, and exists. |
+| S1 | Every `src`, `img`, and `file` that names a path is relative, stays inside the document directory, and exists. |
 | S2 | Every `id` is unique. |
 | S3 | Every anchor in `begin`/`end` names an existing `id`. |
 | S4 | The timing graph has no cycles. |
@@ -874,6 +918,8 @@ a conforming renderer MUST enforce them.
 | S27 | `video` appears only on an `mp4` output. |
 | S28 | A video output resolves an image: its own `image` or the show artwork. |
 | S29 | The asset of a bed with `loop="true"` has a duration greater than zero. |
+| S30 | `artwork/@src` is a path or `card`/`auto`; `prompt` is required and non-empty with `auto` and forbidden otherwise; `provider`/`model` appear only with `auto`; `color` appears only with `card`. |
+| S31 | Generated artwork values appear only on `show/artwork`; `output/@image` and a chapter's `img` are paths. |
 
 ## 12. Examples
 
