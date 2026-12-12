@@ -26,12 +26,16 @@ the root `version` attribute track the major version.
   platforms and several frame sizes fed from one mix.
 - `loop` on `<bed>`: a short ambience or music file repeats until the bed's
   resolved end and is cut there, the seam crossfaded by 20 ms. Rule S29.
+- Optional generated artwork on `<artwork src>`: `card` for a locally drawn
+  cover and `auto` for one made by an image model, with `prompt`, `provider`,
+  `model`, and `color`. Renderers MAY support the feature; one that does not
+  MUST reject the document with the value named. Rules S30–S31.
 - Fourteen validating example documents in `examples/`.
 - `tools/validate.sh` to check all examples.
 - Static site build (`tools/build-site.sh`) and a GitHub Pages workflow for
   <https://podml.org>.
 - A `Renderer` link in the site navigation, pointing at `talkmaster`.
-- Semantic rules S1–S24 for everything the schema cannot express.
+- Semantic rules S1–S31 for everything the schema cannot express.
 
 ### Fixed
 
