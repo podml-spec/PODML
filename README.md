@@ -34,7 +34,7 @@ where it can.
 ```
 spec/v1/index.md        normative specification
 schema/v1/podml.xsd     normative XML Schema
-examples/*.xml          twelve complete, validating documents
+examples/*.xml          fourteen complete, validating documents
 examples/README.md      what each example demonstrates
 tools/validate.sh       validate every example against the schema
 ```
@@ -80,7 +80,8 @@ A complex episode — four voices, three sound pools, two pronunciation layers,
 a priming conflict, nested parallel and sequential groups, deliberate overlap,
 external audio, inline synthesis that splits one speech into several units, a
 Brawndo spot with its own music bed, asset credits, show notes, a mastering
-chain, a trailing outro bed, hidden chapters, and three outputs:
+chain, a trailing outro bed, hidden chapters, and four outputs, one of them a
+vertical video:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -279,11 +280,18 @@ document leaves their content to the publisher.</shownotes>
     </seq>
   </timeline>
 
-  <!-- One mix, three encodings. Chapters and artwork exist only in MP4; the WAV
+  <!-- One mix, four encodings. Chapters and artwork exist only in MP4; the WAV
        is for further editing and the mono MP3 is a lightweight preview. -->
   <outputs>
     <output file="northbound-12.m4a" container="mp4" codec="aac" bitrate="128k"
             chapters="true" artwork="true"/>
+    <!-- A feed that takes no bare audio gets the same mix under one still
+         image, framed vertical. Chapter marks stay off because a feed player
+         would ignore them; the plain MP4 above keeps them. -->
+    <output file="northbound-12-vertical.mp4" container="mp4" codec="aac"
+            bitrate="128k" video="1080x1920"
+            image="artwork/northbound-vertical.png"
+            chapters="false" artwork="false"/>
     <output file="northbound-12.wav" container="wav" codec="pcm" sample-rate="48000"/>
     <output file="northbound-12.mp3" container="mp3" codec="mp3" bitrate="96k" channels="1"/>
   </outputs>
@@ -300,6 +308,12 @@ audio file, or both. See `examples/12-ads.xml`.
 A bed can be shorter than the passage it lies under: `<bed loop="true">`
 repeats it until the bed's resolved end, with a 20 ms crossfade at the seam.
 See `examples/14-loop-bed.xml`.
+
+Some feeds take no audio-only post. `video` on an `<output>` names a frame size
+and turns the MP4 into a video — usually vertical for social media — while the
+mix stays the audio track, so nothing is re-synthesized. One still image covers
+the frame: the output's `image`, otherwise the show artwork. See
+`examples/13-video.xml`.
 
 ## Design principles
 

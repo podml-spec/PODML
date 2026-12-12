@@ -823,8 +823,11 @@ document (S19). A renderer MUST NOT overwrite a file it also reads as an asset.
 ### 10.4 Video
 
 `video` names a frame size and turns the output into a video, for platforms that
-take no bare audio — usually vertical for a feed. The programme is unchanged:
-the mix is the audio track, without re-synthesis or re-mixing (§10.2).
+take no bare audio — a feed player or a social network — usually vertical. The
+programme is unchanged: the mix is the audio track, without re-synthesis or
+re-mixing (§10.2). One document MAY carry several sizes at once: a vertical cut
+for a feed and a square one for a profile are ordinary multiple outputs, and
+they share the mix.
 
 One still image covers the frame for the whole duration: `image`, otherwise the
 show artwork (S28). Authors SHOULD give an image that already fits the frame.
@@ -886,7 +889,7 @@ a conforming renderer MUST enforce them.
 | `08-separator-pools.xml` | Pool orders, gains, gaps, trims, fades. |
 | `09-panel-crosstalk.xml` | Three-way overlap, laughter, style overrides. |
 | `10-fiction-styles.xml` | Nested sequences overriding speed, pitch, style. |
-| `11-complex.xml` | Everything at once: four voices, three pools, two language layers, priming, overlap, external audio, inline markup, a mastering chain, a trailing outro bed, hidden chapter, three outputs. |
+| `11-complex.xml` | Everything at once: four voices, three pools, two language layers, priming, overlap, external audio, inline markup, a mastering chain, a trailing outro bed, hidden chapter, four outputs, one a vertical video. |
 | `12-ads.xml` | Empty advertising blocks (publisher-placed pre-, mid-, and post-rolls) and a filled block with a host-read line and a produced spot. |
 | `13-video.xml` | A vertical video output for a feed player, with a still image and the same mix as plain audio. |
 | `14-loop-bed.xml` | A short ambience looped under a long monologue: `loop`, an explicit `end` tail, crossfaded seam. |

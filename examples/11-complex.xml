@@ -194,11 +194,18 @@ document leaves their content to the publisher.</shownotes>
     </seq>
   </timeline>
 
-  <!-- One mix, three encodings. Chapters and artwork exist only in MP4; the WAV
+  <!-- One mix, four encodings. Chapters and artwork exist only in MP4; the WAV
        is for further editing and the mono MP3 is a lightweight preview. -->
   <outputs>
     <output file="northbound-12.m4a" container="mp4" codec="aac" bitrate="128k"
             chapters="true" artwork="true"/>
+    <!-- A feed that takes no bare audio gets the same mix under one still
+         image, framed vertical. Chapter marks stay off because a feed player
+         would ignore them; the plain MP4 above keeps them. -->
+    <output file="northbound-12-vertical.mp4" container="mp4" codec="aac"
+            bitrate="128k" video="1080x1920"
+            image="artwork/northbound-vertical.png"
+            chapters="false" artwork="false"/>
     <output file="northbound-12.wav" container="wav" codec="pcm" sample-rate="48000"/>
     <output file="northbound-12.mp3" container="mp3" codec="mp3" bitrate="96k" channels="1"/>
   </outputs>

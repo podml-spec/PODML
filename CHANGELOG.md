@@ -21,6 +21,9 @@ the root `version` attribute track the major version.
   fill; filled carries the advertisement itself as speech, audio, or both.
 - `video` and `image` on an `<output>`: a still image over the whole programme
   behind the unchanged mix, for feeds that take no bare audio. Rules S27–S28.
+- The quick start now shows a video output: the complex example carries a
+  vertical 1080x1920 MP4 next to its audio encodings, and §10.4 names social
+  platforms and several frame sizes fed from one mix.
 - `loop` on `<bed>`: a short ambience or music file repeats until the bed's
   resolved end and is cut there, the seam crossfaded by 20 ms. Rule S29.
 - Fourteen validating example documents in `examples/`.
@@ -35,6 +38,7 @@ the root `version` attribute track the major version.
 - The timeline content group declared its children as untyped local elements,
   so nested `seq`, `par`, `speech`, and the other blocks were not actually
   validated. They now reference the global element declarations.
+- The README layout said twelve examples; there are fourteen.
 
 ### Design decisions
 
