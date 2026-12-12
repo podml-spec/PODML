@@ -16,7 +16,31 @@ cp "$here/site/style.css" "$site/style.css"
 cp "$root/CNAME" "$site/CNAME"
 cp "$root"/examples/*.xml "$site/examples/"
 cp "$root/schema/v1/podml.xsd" "$site/schema/v1/"
+cp "$root/llms.txt" "$site/llms.txt"
+cp "$root/spec/v1/index.md" "$site/spec/v1/index.md"
+cp "$root/CHANGELOG.md" "$site/CHANGELOG.md"
 : > "$site/.nojekyll"
+
+{
+    echo "# PODML 1 — full text"
+    echo
+    echo "> Generated from the repository. The HTML versions are at"
+    echo "> <https://podml.org/>."
+    echo
+    echo "## Specification"
+    echo
+    cat "$root/spec/v1/index.md"
+    echo
+    echo "## Schema"
+    echo
+    echo '```xml'
+    cat "$root/schema/v1/podml.xsd"
+    echo '```'
+    echo
+    echo "## Examples"
+    echo
+    cat "$root/examples/README.md"
+} > "$site/llms-full.txt"
 
 authors=$(pandoc --from=gfm --to=html5 --wrap=none "$root/AUTHORS" \
     | sed -E 's#<a href="mailto:([^"]+)">[^<]*</a>#\&lt;\1\&gt;#g')

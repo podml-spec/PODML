@@ -1,0 +1,39 @@
+# PODML — Podcast Markup Language
+
+> PODML is an XML vocabulary for describing a complete audio programme: voices,
+> spoken text, sounds, timing, mixing, and delivery. A document is data, not
+> code, so it can be written by hand, generated, or produced by a language
+> model, and rendered by any conforming implementation.
+
+Namespace `urn:podml:1`, version `1`, status draft.
+
+## Specification
+
+- [Specification (Markdown)](https://podml.org/spec/v1/index.md): normative.
+  Covers conformance, document structure, timing, speech, pronunciation,
+  priming, mixing, chapters, outputs, and semantic rules S1–S31.
+- [Schema (XSD 1.0)](https://podml.org/schema/v1/podml.xsd): structural
+  validation. It covers structure only; the semantic rules live in the
+  specification.
+- [Full text](https://podml.org/llms-full.txt): the specification, the schema,
+  and the examples README in one file.
+- [HTML specification](https://podml.org/spec/v1/): the same specification for
+  people.
+
+## Examples
+
+- [Examples](https://podml.org/examples/): fourteen complete, validating
+  documents, each demonstrating one part of the vocabulary.
+
+## Implementations
+
+- [talkmaster](https://git.moriz.net/rmoriz/talkmaster): reference renderer in
+  Rust (GPL-3.0-or-later), including the optional generated-artwork feature.
+
+## Notes for generators
+
+- Start from a complete example rather than from the schema.
+- `show/artwork/@src` may name a path, `card`, or `auto`. `card` and `auto` are
+  optional renderer features (§5.2.1): a renderer that does not support them
+  must reject the document with the value named.
+- Rules S1–S31 are normative even when the XSD cannot express them.

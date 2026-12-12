@@ -30,6 +30,8 @@ the root `version` attribute track the major version.
   cover and `auto` for one made by an image model, with `prompt`, `provider`,
   `model`, and `color`. Renderers MAY support the feature; one that does not
   MUST reject the document with the value named. Rules S30–S31.
+- `llms.txt` and `llms-full.txt`, plus the specification Markdown and schema as
+  plain files, for language models that generate or validate documents.
 - Fourteen validating example documents in `examples/`.
 - `tools/validate.sh` to check all examples.
 - Static site build (`tools/build-site.sh`) and a GitHub Pages workflow for
