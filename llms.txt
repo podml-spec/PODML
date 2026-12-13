@@ -27,8 +27,9 @@ Namespace `urn:podml:1`, version `1`, status draft.
 
 ## Implementations
 
-- [talkmaster](https://git.moriz.net/rmoriz/talkmaster): reference renderer in
-  Rust (GPL-3.0-or-later), including the optional generated-artwork feature.
+- [talkmaster](https://github.com/rmoriz/talkmaster): reference renderer in
+  Rust (GPL-3.0-or-later, GitHub mirror), including the optional
+  generated-artwork feature.
 
 ## Notes for generators
 
