@@ -36,6 +36,6 @@ Namespace `urn:podml:1`, version `1`, status draft.
 - Start from a complete example rather than from the schema.
 - `show/artwork/@src` may name a path, `card`, or `auto`. `card` and `auto` are
   optional renderer features (§5.2.1): a renderer that does not support them
-  must reject the document with the value named. `auto` requires `prompt` and
-  `model`; the standard has no default model.
+  must reject the document with the value named. `auto` requires `prompt`,
+  `provider`, and `model`; the standard has no hidden defaults.
 - Rules S1–S31 are normative even when the XSD cannot express them.
