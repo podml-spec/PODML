@@ -27,9 +27,10 @@ the root `version` attribute track the major version.
 - `loop` on `<bed>`: a short ambience or music file repeats until the bed's
   resolved end and is cut there, the seam crossfaded by 20 ms. Rule S29.
 - Optional generated artwork on `<artwork src>`: `card` for a locally drawn
-  cover and `auto` for one made by an image model, with `prompt`, `provider`,
-  `model`, and `color`. Renderers MAY support the feature; one that does not
-  MUST reject the document with the value named. Rules S30–S31.
+  cover and `auto` for one made by an image model, with `prompt` and `model`
+  required for `auto`, and optional `provider`/`color`. Renderers MAY support
+  the feature; one that does not MUST reject the document with the value named.
+  Rules S30–S31.
 - `llms.txt` and `llms-full.txt`, plus the specification Markdown and schema as
   plain files, for language models that generate or validate documents.
 - Fourteen validating example documents in `examples/`.

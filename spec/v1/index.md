@@ -261,7 +261,7 @@ renderer that does not support it must do.
 | --- | --- | --- |
 | `prompt` | `auto` | REQUIRED there. Text prompt for the image model. |
 | `provider` | `auto` | Optional. Renderer-specific image provider name. |
-| `model` | `auto` | Optional. Renderer-specific model name. |
+| `model` | `auto` | REQUIRED there. Renderer-specific model name. |
 | `color` | `card` | Optional. Background colour as `#rrggbb`. |
 
 `card` asks the renderer to draw the cover locally, without a network or an
@@ -269,11 +269,12 @@ external model. The layout is renderer-defined; it SHOULD carry the show name,
 the programme length, and a note that the episode was produced with PODML. The
 result SHOULD follow the artwork sizing rule above.
 
-`auto` asks the renderer to produce the cover with an image model. `prompt` is
-required, must not be empty, and describes the image. `provider` and `model` are
-opaque strings; a renderer MAY use them to select a service or model, and MAY
-document its own defaults. Credentials and endpoints stay renderer
-configuration (§2.2).
+`auto` asks the renderer to produce the cover with an image model. `prompt` and
+`model` are required, must not be empty, and describe the image and the model
+to use; the standard has no default model, because those names change. `provider`
+is optional and opaque; a renderer MAY use it to select a service and MAY
+document its own default. Credentials and endpoints stay renderer configuration
+(§2.2).
 
 A renderer that supports `card` or `auto` MUST resolve the cover before it
 embeds or renders it. It MUST fail the render rather than publish a missing or
@@ -918,7 +919,7 @@ a conforming renderer MUST enforce them.
 | S27 | `video` appears only on an `mp4` output. |
 | S28 | A video output resolves an image: its own `image` or the show artwork. |
 | S29 | The asset of a bed with `loop="true"` has a duration greater than zero. |
-| S30 | `artwork/@src` is a path or `card`/`auto`; `prompt` is required and non-empty with `auto` and forbidden otherwise; `provider`/`model` appear only with `auto`; `color` appears only with `card`. |
+| S30 | `artwork/@src` is a path or `card`/`auto`; `prompt` and `model` are required and non-empty with `auto` and forbidden otherwise; `provider` appears only with `auto`; `color` appears only with `card`. |
 | S31 | Generated artwork values appear only on `show/artwork`; `output/@image` and a chapter's `img` are paths. |
 
 ## 12. Examples
